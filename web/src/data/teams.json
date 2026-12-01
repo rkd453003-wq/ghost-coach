@@ -1,2369 +1,2351 @@
 {
- "source": "sample",
- "season": "sample",
+ "source": "nba_api",
+ "season": "2026-27",
  "league": {
-  "RA": 0.655,
-  "PAINT": 0.435,
-  "MID": 0.415,
-  "CORNER3": 0.385,
-  "ATB3": 0.355
+  "RA": 0.659,
+  "PAINT": 0.443,
+  "MID": 0.401,
+  "CORNER3": 0.364,
+  "ATB3": 0.349
  },
  "leaguePlaytypes": {
-  "PRBallHandler": 0.93,
-  "PRRollman": 1.1,
-  "Spotup": 1.04,
-  "OffScreen": 0.98,
-  "Handoff": 0.95,
-  "Isolation": 0.95,
-  "Postup": 0.97,
-  "Cut": 1.3
+  "PRBallHandler": 0.876,
+  "PRRollman": 1.094,
+  "Spotup": 1.037,
+  "OffScreen": 0.994,
+  "Handoff": 0.888,
+  "Isolation": 0.932,
+  "Postup": 0.946,
+  "Cut": 1.277
  },
  "leagueContest3": {
-  "tight": 0.315,
-  "close": 0.335,
-  "open": 0.355,
-  "wide": 0.38
+  "tight": {
+   "fg": 0.345,
+   "att": 281
+  },
+  "close": {
+   "fg": 0.303,
+   "att": 2823
+  },
+  "open": {
+   "fg": 0.341,
+   "att": 8513
+  },
+  "wide": {
+   "fg": 0.377,
+   "att": 10596
+  }
  },
  "teams": {
   "TOR": {
-   "name": "Toronto",
+   "name": "Raptors",
    "coverage": "drop",
    "allowed": {
-    "RA": 0.651,
-    "PAINT": 0.43,
-    "MID": 0.419,
-    "CORNER3": 0.385,
-    "ATB3": 0.336
+    "RA": 0.681,
+    "PAINT": 0.462,
+    "MID": 0.337,
+    "CORNER3": 0.382,
+    "ATB3": 0.359
    },
-   "players": [
-    {
-     "slot": 1,
-     "name": "TOR PG",
-     "pos": "PG",
-     "zones": {
-      "RA": {
-       "fg": 0.625,
-       "att": 140
-      },
-      "PAINT": {
-       "fg": 0.405,
-       "att": 120
-      },
-      "MID": {
-       "fg": 0.413,
-       "att": 160
-      },
-      "CORNER3": {
-       "fg": 0.323,
-       "att": 30
-      },
-      "ATB3": {
-       "fg": 0.302,
-       "att": 380
-      }
-     },
-     "def": {
-      "perimeter": 0.976,
-      "interior": 1.083
-     },
-     "num": "3",
-     "height": 75,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.947,
-       "poss": 520
-      },
-      "Isolation": {
-       "ppp": 0.998,
-       "poss": 140
-      },
-      "Spotup": {
-       "ppp": 0.891,
-       "poss": 110
-      },
-      "Handoff": {
-       "ppp": 0.884,
-       "poss": 60
-      },
-      "OffScreen": {
-       "ppp": 1.081,
-       "poss": 20
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.327,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.322,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.375,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.375,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 2,
-     "name": "TOR SG",
-     "pos": "SG",
-     "zones": {
-      "RA": {
-       "fg": 0.681,
-       "att": 110
-      },
-      "PAINT": {
-       "fg": 0.476,
-       "att": 80
-      },
-      "MID": {
-       "fg": 0.459,
-       "att": 110
-      },
-      "CORNER3": {
-       "fg": 0.428,
-       "att": 90
-      },
-      "ATB3": {
-       "fg": 0.385,
-       "att": 330
-      }
-     },
-     "def": {
-      "perimeter": 0.964,
-      "interior": 1.077
-     },
-     "num": "11",
-     "height": 77,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.876,
-       "poss": 260
-      },
-      "Spotup": {
-       "ppp": 0.916,
-       "poss": 220
-      },
-      "OffScreen": {
-       "ppp": 1.064,
-       "poss": 120
-      },
-      "Handoff": {
-       "ppp": 0.96,
-       "poss": 90
-      },
-      "Isolation": {
-       "ppp": 0.861,
-       "poss": 70
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.28,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.305,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.339,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.359,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 3,
-     "name": "TOR SF",
-     "pos": "SF",
-     "zones": {
-      "RA": {
-       "fg": 0.649,
-       "att": 150
-      },
-      "PAINT": {
-       "fg": 0.4,
-       "att": 90
-      },
-      "MID": {
-       "fg": 0.409,
-       "att": 90
-      },
-      "CORNER3": {
-       "fg": 0.369,
-       "att": 110
-      },
-      "ATB3": {
-       "fg": 0.338,
-       "att": 240
-      }
-     },
-     "def": {
-      "perimeter": 0.963,
-      "interior": 1.005
-     },
-     "num": "7",
-     "height": 78,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 0.92,
-       "poss": 230
-      },
-      "PRBallHandler": {
-       "ppp": 1.02,
-       "poss": 120
-      },
-      "Isolation": {
-       "ppp": 1.012,
-       "poss": 80
-      },
-      "Cut": {
-       "ppp": 1.214,
-       "poss": 70
-      },
-      "OffScreen": {
-       "ppp": 0.929,
-       "poss": 60
-      },
-      "Postup": {
-       "ppp": 0.846,
-       "poss": 40
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.333,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.356,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.371,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.404,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 4,
-     "name": "TOR PF",
-     "pos": "PF",
-     "zones": {
-      "RA": {
-       "fg": 0.728,
-       "att": 210
-      },
-      "PAINT": {
-       "fg": 0.498,
-       "att": 110
-      },
-      "MID": {
-       "fg": 0.493,
-       "att": 70
-      },
-      "CORNER3": {
-       "fg": 0.424,
-       "att": 60
-      },
-      "ATB3": {
-       "fg": 0.359,
-       "att": 180
-      }
-     },
-     "def": {
-      "perimeter": 1.02,
-      "interior": 0.973
-     },
-     "num": "21",
-     "height": 81,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 1.023,
-       "poss": 170
-      },
-      "PRRollman": {
-       "ppp": 1.183,
-       "poss": 110
-      },
-      "Postup": {
-       "ppp": 0.986,
-       "poss": 90
-      },
-      "Cut": {
-       "ppp": 1.186,
-       "poss": 100
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.323,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.375,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.4,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.416,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 5,
-     "name": "TOR C",
-     "pos": "C",
-     "zones": {
-      "RA": {
-       "fg": 0.635,
-       "att": 330
-      },
-      "PAINT": {
-       "fg": 0.448,
-       "att": 140
-      },
-      "MID": {
-       "fg": 0.415,
-       "att": 40
-      },
-      "CORNER3": {
-       "fg": 0.375,
-       "att": 5
-      },
-      "ATB3": {
-       "fg": 0.3,
-       "att": 40
-      }
-     },
-     "def": {
-      "perimeter": 1.083,
-      "interior": 0.912
-     },
-     "num": "34",
-     "height": 83,
-     "playtypes": {
-      "PRRollman": {
-       "ppp": 1.016,
-       "poss": 240
-      },
-      "Cut": {
-       "ppp": 1.292,
-       "poss": 170
-      },
-      "Postup": {
-       "ppp": 1.041,
-       "poss": 110
-      },
-      "Spotup": {
-       "ppp": 1.121,
-       "poss": 20
-      }
-     }
-    }
-   ],
    "playtypesAllowed": {
     "PRBallHandler": {
-     "ppp": 0.972,
-     "poss": 500
+     "ppp": 0.877,
+     "poss": 349
     },
     "PRRollman": {
-     "ppp": 1.076,
-     "poss": 500
+     "ppp": 1.106,
+     "poss": 141
     },
     "Spotup": {
-     "ppp": 1.004,
-     "poss": 500
+     "ppp": 1.12,
+     "poss": 492
     },
     "OffScreen": {
-     "ppp": 1.025,
-     "poss": 500
+     "ppp": 1.15,
+     "poss": 80
     },
     "Handoff": {
-     "ppp": 0.896,
-     "poss": 500
+     "ppp": 0.747,
+     "poss": 83
     },
     "Isolation": {
-     "ppp": 0.947,
-     "poss": 500
+     "ppp": 0.929,
+     "poss": 154
     },
     "Postup": {
-     "ppp": 0.978,
-     "poss": 500
+     "ppp": 0.855,
+     "poss": 76
     },
     "Cut": {
-     "ppp": 1.316,
-     "poss": 500
+     "ppp": 1.52,
+     "poss": 125
     }
-   }
-  },
-  "MIA": {
-   "name": "Miami",
-   "coverage": "switch",
-   "allowed": {
-    "RA": 0.66,
-    "PAINT": 0.433,
-    "MID": 0.416,
-    "CORNER3": 0.384,
-    "ATB3": 0.376
    },
    "players": [
     {
      "slot": 1,
-     "name": "MIA PG",
+     "name": "Ja'Kobe Walter",
      "pos": "PG",
+     "num": "14",
+     "height": 77,
      "zones": {
       "RA": {
-       "fg": 0.676,
-       "att": 140
+       "fg": 0.76,
+       "att": 25
       },
       "PAINT": {
-       "fg": 0.444,
-       "att": 120
+       "fg": 0.259,
+       "att": 27
       },
       "MID": {
-       "fg": 0.415,
-       "att": 160
+       "fg": 0.5,
+       "att": 4
       },
       "CORNER3": {
-       "fg": 0.419,
-       "att": 30
-      },
-      "ATB3": {
-       "fg": 0.336,
-       "att": 380
-      }
-     },
-     "def": {
-      "perimeter": 0.965,
-      "interior": 1.106
-     },
-     "num": "3",
-     "height": 76,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.797,
-       "poss": 520
-      },
-      "Isolation": {
-       "ppp": 0.941,
-       "poss": 140
-      },
-      "Spotup": {
-       "ppp": 1.098,
-       "poss": 110
-      },
-      "Handoff": {
-       "ppp": 0.829,
-       "poss": 60
-      },
-      "OffScreen": {
-       "ppp": 0.919,
-       "poss": 20
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.304,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.327,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.347,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.366,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 2,
-     "name": "MIA SG",
-     "pos": "SG",
-     "zones": {
-      "RA": {
-       "fg": 0.655,
-       "att": 110
-      },
-      "PAINT": {
-       "fg": 0.395,
-       "att": 80
-      },
-      "MID": {
-       "fg": 0.391,
-       "att": 110
-      },
-      "CORNER3": {
-       "fg": 0.354,
-       "att": 90
-      },
-      "ATB3": {
-       "fg": 0.317,
-       "att": 330
-      }
-     },
-     "def": {
-      "perimeter": 0.992,
-      "interior": 1.093
-     },
-     "num": "11",
-     "height": 76,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.799,
-       "poss": 260
-      },
-      "Spotup": {
-       "ppp": 1.034,
-       "poss": 220
-      },
-      "OffScreen": {
-       "ppp": 1.058,
-       "poss": 120
-      },
-      "Handoff": {
-       "ppp": 1.027,
-       "poss": 90
-      },
-      "Isolation": {
-       "ppp": 0.808,
-       "poss": 70
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.269,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.322,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.31,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.346,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 3,
-     "name": "MIA SF",
-     "pos": "SF",
-     "zones": {
-      "RA": {
-       "fg": 0.633,
-       "att": 150
-      },
-      "PAINT": {
-       "fg": 0.401,
-       "att": 90
-      },
-      "MID": {
-       "fg": 0.382,
-       "att": 90
-      },
-      "CORNER3": {
-       "fg": 0.332,
-       "att": 110
-      },
-      "ATB3": {
-       "fg": 0.354,
-       "att": 240
-      }
-     },
-     "def": {
-      "perimeter": 0.988,
-      "interior": 1.017
-     },
-     "num": "7",
-     "height": 80,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 0.921,
-       "poss": 230
-      },
-      "PRBallHandler": {
-       "ppp": 1.037,
-       "poss": 120
-      },
-      "Isolation": {
-       "ppp": 0.872,
-       "poss": 80
-      },
-      "Cut": {
-       "ppp": 1.213,
-       "poss": 70
-      },
-      "OffScreen": {
-       "ppp": 1.081,
-       "poss": 60
-      },
-      "Postup": {
-       "ppp": 0.868,
-       "poss": 40
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.276,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.329,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.341,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.37,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 4,
-     "name": "MIA PF",
-     "pos": "PF",
-     "zones": {
-      "RA": {
-       "fg": 0.687,
-       "att": 210
-      },
-      "PAINT": {
-       "fg": 0.472,
-       "att": 110
-      },
-      "MID": {
-       "fg": 0.416,
-       "att": 70
-      },
-      "CORNER3": {
-       "fg": 0.387,
-       "att": 60
-      },
-      "ATB3": {
-       "fg": 0.366,
-       "att": 180
-      }
-     },
-     "def": {
-      "perimeter": 1.018,
-      "interior": 0.988
-     },
-     "num": "21",
-     "height": 82,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 1.037,
-       "poss": 170
-      },
-      "PRRollman": {
-       "ppp": 1.03,
-       "poss": 110
-      },
-      "Postup": {
-       "ppp": 1.072,
-       "poss": 90
-      },
-      "Cut": {
-       "ppp": 1.181,
-       "poss": 100
-      }
-     },
-     "contest3": {
-      "tight": {
        "fg": 0.314,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.333,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.36,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.375,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 5,
-     "name": "MIA C",
-     "pos": "C",
-     "zones": {
-      "RA": {
-       "fg": 0.653,
-       "att": 330
-      },
-      "PAINT": {
-       "fg": 0.466,
-       "att": 140
-      },
-      "MID": {
-       "fg": 0.41,
-       "att": 40
-      },
-      "CORNER3": {
-       "fg": 0.369,
-       "att": 5
-      },
-      "ATB3": {
-       "fg": 0.337,
-       "att": 40
-      }
-     },
-     "def": {
-      "perimeter": 1.042,
-      "interior": 0.929
-     },
-     "num": "34",
-     "height": 84,
-     "playtypes": {
-      "PRRollman": {
-       "ppp": 0.971,
-       "poss": 240
-      },
-      "Cut": {
-       "ppp": 1.156,
-       "poss": 170
-      },
-      "Postup": {
-       "ppp": 0.862,
-       "poss": 110
-      },
-      "Spotup": {
-       "ppp": 0.917,
-       "poss": 20
-      }
-     }
-    }
-   ],
-   "playtypesAllowed": {
-    "PRBallHandler": {
-     "ppp": 0.914,
-     "poss": 500
-    },
-    "PRRollman": {
-     "ppp": 1.163,
-     "poss": 500
-    },
-    "Spotup": {
-     "ppp": 0.975,
-     "poss": 500
-    },
-    "OffScreen": {
-     "ppp": 0.979,
-     "poss": 500
-    },
-    "Handoff": {
-     "ppp": 0.886,
-     "poss": 500
-    },
-    "Isolation": {
-     "ppp": 0.93,
-     "poss": 500
-    },
-    "Postup": {
-     "ppp": 1.039,
-     "poss": 500
-    },
-    "Cut": {
-     "ppp": 1.247,
-     "poss": 500
-    }
-   }
-  },
-  "BOS": {
-   "name": "Boston",
-   "coverage": "switch",
-   "allowed": {
-    "RA": 0.659,
-    "PAINT": 0.448,
-    "MID": 0.437,
-    "CORNER3": 0.385,
-    "ATB3": 0.366
-   },
-   "players": [
-    {
-     "slot": 1,
-     "name": "BOS PG",
-     "pos": "PG",
-     "zones": {
-      "RA": {
-       "fg": 0.635,
-       "att": 140
-      },
-      "PAINT": {
-       "fg": 0.417,
-       "att": 120
-      },
-      "MID": {
-       "fg": 0.422,
-       "att": 160
-      },
-      "CORNER3": {
-       "fg": 0.39,
-       "att": 30
-      },
-      "ATB3": {
-       "fg": 0.34,
-       "att": 380
-      }
-     },
-     "def": {
-      "perimeter": 0.994,
-      "interior": 1.1
-     },
-     "num": "3",
-     "height": 76,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.94,
-       "poss": 520
-      },
-      "Isolation": {
-       "ppp": 1.045,
-       "poss": 140
-      },
-      "Spotup": {
-       "ppp": 1.011,
-       "poss": 110
-      },
-      "Handoff": {
-       "ppp": 1.063,
-       "poss": 60
-      },
-      "OffScreen": {
-       "ppp": 1.025,
-       "poss": 20
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.327,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.372,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.359,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.402,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 2,
-     "name": "BOS SG",
-     "pos": "SG",
-     "zones": {
-      "RA": {
-       "fg": 0.674,
-       "att": 110
-      },
-      "PAINT": {
-       "fg": 0.388,
-       "att": 80
-      },
-      "MID": {
-       "fg": 0.415,
-       "att": 110
-      },
-      "CORNER3": {
-       "fg": 0.393,
-       "att": 90
-      },
-      "ATB3": {
-       "fg": 0.342,
-       "att": 330
-      }
-     },
-     "def": {
-      "perimeter": 0.977,
-      "interior": 1.098
-     },
-     "num": "11",
-     "height": 77,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 1.054,
-       "poss": 260
-      },
-      "Spotup": {
-       "ppp": 1.123,
-       "poss": 220
-      },
-      "OffScreen": {
-       "ppp": 1.121,
-       "poss": 120
-      },
-      "Handoff": {
-       "ppp": 1.026,
-       "poss": 90
-      },
-      "Isolation": {
-       "ppp": 1.1,
-       "poss": 70
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.324,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.345,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.355,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.379,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 3,
-     "name": "BOS SF",
-     "pos": "SF",
-     "zones": {
-      "RA": {
-       "fg": 0.72,
-       "att": 150
-      },
-      "PAINT": {
-       "fg": 0.471,
-       "att": 90
-      },
-      "MID": {
-       "fg": 0.418,
-       "att": 90
-      },
-      "CORNER3": {
-       "fg": 0.404,
-       "att": 110
-      },
-      "ATB3": {
-       "fg": 0.392,
-       "att": 240
-      }
-     },
-     "def": {
-      "perimeter": 0.956,
-      "interior": 1.035
-     },
-     "num": "7",
-     "height": 80,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 1.181,
-       "poss": 230
-      },
-      "PRBallHandler": {
-       "ppp": 0.856,
-       "poss": 120
-      },
-      "Isolation": {
-       "ppp": 1.091,
-       "poss": 80
-      },
-      "Cut": {
-       "ppp": 1.413,
-       "poss": 70
-      },
-      "OffScreen": {
-       "ppp": 1.083,
-       "poss": 60
-      },
-      "Postup": {
-       "ppp": 1.018,
-       "poss": 40
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.331,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.345,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.366,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.423,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 4,
-     "name": "BOS PF",
-     "pos": "PF",
-     "zones": {
-      "RA": {
-       "fg": 0.644,
-       "att": 210
-      },
-      "PAINT": {
-       "fg": 0.389,
-       "att": 110
-      },
-      "MID": {
-       "fg": 0.368,
-       "att": 70
-      },
-      "CORNER3": {
-       "fg": 0.384,
-       "att": 60
-      },
-      "ATB3": {
-       "fg": 0.382,
-       "att": 180
-      }
-     },
-     "def": {
-      "perimeter": 1.005,
-      "interior": 0.988
-     },
-     "num": "21",
-     "height": 80,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 0.954,
-       "poss": 170
-      },
-      "PRRollman": {
-       "ppp": 1.197,
-       "poss": 110
-      },
-      "Postup": {
-       "ppp": 1.007,
-       "poss": 90
-      },
-      "Cut": {
-       "ppp": 1.332,
-       "poss": 100
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.321,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.354,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.378,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.37,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 5,
-     "name": "BOS C",
-     "pos": "C",
-     "zones": {
-      "RA": {
-       "fg": 0.645,
-       "att": 330
-      },
-      "PAINT": {
-       "fg": 0.435,
-       "att": 140
-      },
-      "MID": {
-       "fg": 0.431,
-       "att": 40
-      },
-      "CORNER3": {
-       "fg": 0.378,
-       "att": 5
-      },
-      "ATB3": {
-       "fg": 0.346,
-       "att": 40
-      }
-     },
-     "def": {
-      "perimeter": 1.049,
-      "interior": 0.909
-     },
-     "num": "34",
-     "height": 83,
-     "playtypes": {
-      "PRRollman": {
-       "ppp": 1.031,
-       "poss": 240
-      },
-      "Cut": {
-       "ppp": 1.198,
-       "poss": 170
-      },
-      "Postup": {
-       "ppp": 1.111,
-       "poss": 110
-      },
-      "Spotup": {
-       "ppp": 0.908,
-       "poss": 20
-      }
-     }
-    }
-   ],
-   "playtypesAllowed": {
-    "PRBallHandler": {
-     "ppp": 0.983,
-     "poss": 500
-    },
-    "PRRollman": {
-     "ppp": 1.101,
-     "poss": 500
-    },
-    "Spotup": {
-     "ppp": 1.065,
-     "poss": 500
-    },
-    "OffScreen": {
-     "ppp": 1.019,
-     "poss": 500
-    },
-    "Handoff": {
-     "ppp": 0.903,
-     "poss": 500
-    },
-    "Isolation": {
-     "ppp": 1.013,
-     "poss": 500
-    },
-    "Postup": {
-     "ppp": 0.954,
-     "poss": 500
-    },
-    "Cut": {
-     "ppp": 1.294,
-     "poss": 500
-    }
-   }
-  },
-  "NYK": {
-   "name": "New York",
-   "coverage": "drop",
-   "allowed": {
-    "RA": 0.64,
-    "PAINT": 0.456,
-    "MID": 0.392,
-    "CORNER3": 0.387,
-    "ATB3": 0.372
-   },
-   "players": [
-    {
-     "slot": 1,
-     "name": "NYK PG",
-     "pos": "PG",
-     "zones": {
-      "RA": {
-       "fg": 0.604,
-       "att": 140
-      },
-      "PAINT": {
-       "fg": 0.413,
-       "att": 120
-      },
-      "MID": {
-       "fg": 0.422,
-       "att": 160
-      },
-      "CORNER3": {
-       "fg": 0.386,
-       "att": 30
-      },
-      "ATB3": {
-       "fg": 0.326,
-       "att": 380
-      }
-     },
-     "def": {
-      "perimeter": 0.945,
-      "interior": 1.09
-     },
-     "num": "3",
-     "height": 74,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.794,
-       "poss": 520
-      },
-      "Isolation": {
-       "ppp": 1.025,
-       "poss": 140
-      },
-      "Spotup": {
-       "ppp": 0.935,
-       "poss": 110
-      },
-      "Handoff": {
-       "ppp": 0.921,
-       "poss": 60
-      },
-      "OffScreen": {
-       "ppp": 1.124,
-       "poss": 20
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.319,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.336,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.357,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.412,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 2,
-     "name": "NYK SG",
-     "pos": "SG",
-     "zones": {
-      "RA": {
-       "fg": 0.712,
-       "att": 110
-      },
-      "PAINT": {
-       "fg": 0.503,
-       "att": 80
-      },
-      "MID": {
-       "fg": 0.434,
-       "att": 110
-      },
-      "CORNER3": {
-       "fg": 0.413,
-       "att": 90
-      },
-      "ATB3": {
-       "fg": 0.414,
-       "att": 330
-      }
-     },
-     "def": {
-      "perimeter": 0.981,
-      "interior": 1.052
-     },
-     "num": "11",
-     "height": 76,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 1.056,
-       "poss": 260
-      },
-      "Spotup": {
-       "ppp": 1.081,
-       "poss": 220
-      },
-      "OffScreen": {
-       "ppp": 0.909,
-       "poss": 120
-      },
-      "Handoff": {
-       "ppp": 0.98,
-       "poss": 90
-      },
-      "Isolation": {
-       "ppp": 0.877,
-       "poss": 70
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.326,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.375,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.363,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.386,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 3,
-     "name": "NYK SF",
-     "pos": "SF",
-     "zones": {
-      "RA": {
-       "fg": 0.585,
-       "att": 150
-      },
-      "PAINT": {
-       "fg": 0.427,
-       "att": 90
-      },
-      "MID": {
-       "fg": 0.34,
-       "att": 90
-      },
-      "CORNER3": {
-       "fg": 0.334,
-       "att": 110
-      },
-      "ATB3": {
-       "fg": 0.304,
-       "att": 240
-      }
-     },
-     "def": {
-      "perimeter": 0.996,
-      "interior": 0.992
-     },
-     "num": "7",
-     "height": 80,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 1.043,
-       "poss": 230
-      },
-      "PRBallHandler": {
-       "ppp": 0.801,
-       "poss": 120
-      },
-      "Isolation": {
-       "ppp": 1.021,
-       "poss": 80
-      },
-      "Cut": {
-       "ppp": 1.211,
-       "poss": 70
-      },
-      "OffScreen": {
-       "ppp": 1.0,
-       "poss": 60
-      },
-      "Postup": {
-       "ppp": 1.041,
-       "poss": 40
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.294,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.324,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.342,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.372,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 4,
-     "name": "NYK PF",
-     "pos": "PF",
-     "zones": {
-      "RA": {
-       "fg": 0.642,
-       "att": 210
-      },
-      "PAINT": {
-       "fg": 0.42,
-       "att": 110
-      },
-      "MID": {
-       "fg": 0.402,
-       "att": 70
-      },
-      "CORNER3": {
-       "fg": 0.356,
-       "att": 60
-      },
-      "ATB3": {
-       "fg": 0.392,
-       "att": 180
-      }
-     },
-     "def": {
-      "perimeter": 1.034,
-      "interior": 0.988
-     },
-     "num": "21",
-     "height": 81,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 1.011,
-       "poss": 170
-      },
-      "PRRollman": {
-       "ppp": 0.979,
-       "poss": 110
-      },
-      "Postup": {
-       "ppp": 1.056,
-       "poss": 90
-      },
-      "Cut": {
-       "ppp": 1.347,
-       "poss": 100
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.33,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.337,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.382,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.386,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 5,
-     "name": "NYK C",
-     "pos": "C",
-     "zones": {
-      "RA": {
-       "fg": 0.629,
-       "att": 330
-      },
-      "PAINT": {
-       "fg": 0.402,
-       "att": 140
-      },
-      "MID": {
-       "fg": 0.374,
-       "att": 40
-      },
-      "CORNER3": {
-       "fg": 0.365,
-       "att": 5
-      },
-      "ATB3": {
-       "fg": 0.342,
-       "att": 40
-      }
-     },
-     "def": {
-      "perimeter": 1.044,
-      "interior": 0.914
-     },
-     "num": "34",
-     "height": 83,
-     "playtypes": {
-      "PRRollman": {
-       "ppp": 1.185,
-       "poss": 240
-      },
-      "Cut": {
-       "ppp": 1.214,
-       "poss": 170
-      },
-      "Postup": {
-       "ppp": 0.926,
-       "poss": 110
-      },
-      "Spotup": {
-       "ppp": 0.958,
-       "poss": 20
-      }
-     }
-    }
-   ],
-   "playtypesAllowed": {
-    "PRBallHandler": {
-     "ppp": 0.932,
-     "poss": 500
-    },
-    "PRRollman": {
-     "ppp": 1.117,
-     "poss": 500
-    },
-    "Spotup": {
-     "ppp": 1.104,
-     "poss": 500
-    },
-    "OffScreen": {
-     "ppp": 0.922,
-     "poss": 500
-    },
-    "Handoff": {
-     "ppp": 0.978,
-     "poss": 500
-    },
-    "Isolation": {
-     "ppp": 0.891,
-     "poss": 500
-    },
-    "Postup": {
-     "ppp": 0.964,
-     "poss": 500
-    },
-    "Cut": {
-     "ppp": 1.317,
-     "poss": 500
-    }
-   }
-  },
-  "CLE": {
-   "name": "Cleveland",
-   "coverage": "drop",
-   "allowed": {
-    "RA": 0.638,
-    "PAINT": 0.438,
-    "MID": 0.419,
-    "CORNER3": 0.387,
-    "ATB3": 0.335
-   },
-   "players": [
-    {
-     "slot": 1,
-     "name": "CLE PG",
-     "pos": "PG",
-     "zones": {
-      "RA": {
-       "fg": 0.672,
-       "att": 140
-      },
-      "PAINT": {
-       "fg": 0.406,
-       "att": 120
-      },
-      "MID": {
-       "fg": 0.428,
-       "att": 160
-      },
-      "CORNER3": {
-       "fg": 0.411,
-       "att": 30
-      },
-      "ATB3": {
-       "fg": 0.321,
-       "att": 380
-      }
-     },
-     "def": {
-      "perimeter": 0.972,
-      "interior": 1.097
-     },
-     "num": "3",
-     "height": 76,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.956,
-       "poss": 520
-      },
-      "Isolation": {
-       "ppp": 0.82,
-       "poss": 140
-      },
-      "Spotup": {
-       "ppp": 0.977,
-       "poss": 110
-      },
-      "Handoff": {
-       "ppp": 1.089,
-       "poss": 60
-      },
-      "OffScreen": {
-       "ppp": 1.103,
-       "poss": 20
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.317,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.341,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.357,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.381,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 2,
-     "name": "CLE SG",
-     "pos": "SG",
-     "zones": {
-      "RA": {
-       "fg": 0.693,
-       "att": 110
-      },
-      "PAINT": {
-       "fg": 0.409,
-       "att": 80
-      },
-      "MID": {
-       "fg": 0.444,
-       "att": 110
-      },
-      "CORNER3": {
-       "fg": 0.378,
-       "att": 90
-      },
-      "ATB3": {
-       "fg": 0.35,
-       "att": 330
-      }
-     },
-     "def": {
-      "perimeter": 0.975,
-      "interior": 1.045
-     },
-     "num": "11",
-     "height": 76,
-     "playtypes": {
-      "PRBallHandler": {
-       "ppp": 0.986,
-       "poss": 260
-      },
-      "Spotup": {
-       "ppp": 1.131,
-       "poss": 220
-      },
-      "OffScreen": {
-       "ppp": 0.993,
-       "poss": 120
-      },
-      "Handoff": {
-       "ppp": 0.942,
-       "poss": 90
-      },
-      "Isolation": {
-       "ppp": 1.075,
-       "poss": 70
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.334,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.373,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.376,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.414,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 3,
-     "name": "CLE SF",
-     "pos": "SF",
-     "zones": {
-      "RA": {
-       "fg": 0.627,
-       "att": 150
-      },
-      "PAINT": {
-       "fg": 0.4,
-       "att": 90
-      },
-      "MID": {
-       "fg": 0.399,
-       "att": 90
-      },
-      "CORNER3": {
-       "fg": 0.392,
-       "att": 110
-      },
-      "ATB3": {
-       "fg": 0.333,
-       "att": 240
-      }
-     },
-     "def": {
-      "perimeter": 0.978,
-      "interior": 1.01
-     },
-     "num": "7",
-     "height": 78,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 1.18,
-       "poss": 230
-      },
-      "PRBallHandler": {
-       "ppp": 0.872,
-       "poss": 120
-      },
-      "Isolation": {
-       "ppp": 0.885,
-       "poss": 80
-      },
-      "Cut": {
-       "ppp": 1.303,
-       "poss": 70
-      },
-      "OffScreen": {
-       "ppp": 0.963,
-       "poss": 60
-      },
-      "Postup": {
-       "ppp": 0.99,
-       "poss": 40
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.315,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.356,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.355,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.375,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 4,
-     "name": "CLE PF",
-     "pos": "PF",
-     "zones": {
-      "RA": {
-       "fg": 0.623,
-       "att": 210
-      },
-      "PAINT": {
-       "fg": 0.457,
-       "att": 110
-      },
-      "MID": {
-       "fg": 0.437,
-       "att": 70
-      },
-      "CORNER3": {
-       "fg": 0.409,
-       "att": 60
-      },
-      "ATB3": {
-       "fg": 0.381,
-       "att": 180
-      }
-     },
-     "def": {
-      "perimeter": 1.014,
-      "interior": 0.997
-     },
-     "num": "21",
-     "height": 80,
-     "playtypes": {
-      "Spotup": {
-       "ppp": 0.995,
-       "poss": 170
-      },
-      "PRRollman": {
-       "ppp": 0.994,
-       "poss": 110
-      },
-      "Postup": {
-       "ppp": 0.954,
-       "poss": 90
-      },
-      "Cut": {
-       "ppp": 1.422,
-       "poss": 100
-      }
-     },
-     "contest3": {
-      "tight": {
-       "fg": 0.295,
-       "att": 60
-      },
-      "close": {
-       "fg": 0.307,
-       "att": 60
-      },
-      "open": {
-       "fg": 0.329,
-       "att": 60
-      },
-      "wide": {
-       "fg": 0.344,
-       "att": 60
-      }
-     }
-    },
-    {
-     "slot": 5,
-     "name": "CLE C",
-     "pos": "C",
-     "zones": {
-      "RA": {
-       "fg": 0.697,
-       "att": 330
-      },
-      "PAINT": {
-       "fg": 0.458,
-       "att": 140
-      },
-      "MID": {
-       "fg": 0.468,
-       "att": 40
-      },
-      "CORNER3": {
-       "fg": 0.443,
-       "att": 5
-      },
-      "ATB3": {
-       "fg": 0.399,
-       "att": 40
-      }
-     },
-     "def": {
-      "perimeter": 1.098,
-      "interior": 0.911
-     },
-     "num": "34",
-     "height": 83,
-     "playtypes": {
-      "PRRollman": {
-       "ppp": 1.182,
-       "poss": 240
-      },
-      "Cut": {
-       "ppp": 1.191,
-       "poss": 170
-      },
-      "Postup": {
-       "ppp": 0.919,
-       "poss": 110
-      },
-      "Spotup": {
-       "ppp": 1.099,
-       "poss": 20
-      }
-     }
-    }
-   ],
-   "playtypesAllowed": {
-    "PRBallHandler": {
-     "ppp": 0.882,
-     "poss": 500
-    },
-    "PRRollman": {
-     "ppp": 1.124,
-     "poss": 500
-    },
-    "Spotup": {
-     "ppp": 1.086,
-     "poss": 500
-    },
-    "OffScreen": {
-     "ppp": 0.984,
-     "poss": 500
-    },
-    "Handoff": {
-     "ppp": 0.943,
-     "poss": 500
-    },
-    "Isolation": {
-     "ppp": 0.922,
-     "poss": 500
-    },
-    "Postup": {
-     "ppp": 0.934,
-     "poss": 500
-    },
-    "Cut": {
-     "ppp": 1.362,
-     "poss": 500
-    }
-   }
-  },
-  "MIL": {
-   "name": "Milwaukee",
-   "coverage": "hedge",
-   "allowed": {
-    "RA": 0.646,
-    "PAINT": 0.421,
-    "MID": 0.413,
-    "CORNER3": 0.409,
-    "ATB3": 0.374
-   },
-   "players": [
-    {
-     "slot": 1,
-     "name": "MIL PG",
-     "pos": "PG",
-     "zones": {
-      "RA": {
-       "fg": 0.677,
-       "att": 140
-      },
-      "PAINT": {
-       "fg": 0.458,
-       "att": 120
-      },
-      "MID": {
-       "fg": 0.409,
-       "att": 160
-      },
-      "CORNER3": {
-       "fg": 0.386,
-       "att": 30
+       "att": 51
       },
       "ATB3": {
        "fg": 0.354,
-       "att": 380
+       "att": 82
       }
      },
      "def": {
       "perimeter": 0.973,
-      "interior": 1.056
+      "interior": 1.092
      },
-     "num": "3",
-     "height": 74,
      "playtypes": {
       "PRBallHandler": {
-       "ppp": 0.963,
-       "poss": 520
-      },
-      "Isolation": {
-       "ppp": 0.927,
-       "poss": 140
+       "ppp": 0.684,
+       "poss": 19
       },
       "Spotup": {
-       "ppp": 0.897,
-       "poss": 110
-      },
-      "Handoff": {
-       "ppp": 0.809,
-       "poss": 60
+       "ppp": 0.939,
+       "poss": 82
       },
       "OffScreen": {
-       "ppp": 1.048,
-       "poss": 20
+       "ppp": 0.933,
+       "poss": 15
+      },
+      "Cut": {
+       "ppp": 1.3,
+       "poss": 10
       }
      },
      "contest3": {
       "tight": {
-       "fg": 0.305,
-       "att": 60
+       "fg": 0.0,
+       "att": 1
       },
       "close": {
-       "fg": 0.336,
-       "att": 60
+       "fg": 0.357,
+       "att": 14
       },
       "open": {
-       "fg": 0.369,
-       "att": 60
+       "fg": 0.41,
+       "att": 61
       },
       "wide": {
-       "fg": 0.38,
-       "att": 60
+       "fg": 0.263,
+       "att": 57
       }
      }
     },
     {
      "slot": 2,
-     "name": "MIL SG",
+     "name": "Immanuel Quickley",
      "pos": "SG",
+     "num": "5",
+     "height": 75,
      "zones": {
       "RA": {
-       "fg": 0.672,
-       "att": 110
+       "fg": 0.526,
+       "att": 19
       },
       "PAINT": {
-       "fg": 0.39,
-       "att": 80
+       "fg": 0.538,
+       "att": 65
       },
       "MID": {
-       "fg": 0.411,
-       "att": 110
+       "fg": 0.433,
+       "att": 30
       },
       "CORNER3": {
-       "fg": 0.387,
-       "att": 90
+       "fg": 0.389,
+       "att": 18
       },
       "ATB3": {
-       "fg": 0.354,
-       "att": 330
+       "fg": 0.345,
+       "att": 113
       }
      },
      "def": {
-      "perimeter": 0.961,
-      "interior": 1.078
+      "perimeter": 1.069,
+      "interior": 1.029
      },
-     "num": "11",
-     "height": 77,
      "playtypes": {
       "PRBallHandler": {
-       "ppp": 0.955,
-       "poss": 260
+       "ppp": 0.914,
+       "poss": 93
       },
       "Spotup": {
-       "ppp": 1.152,
-       "poss": 220
+       "ppp": 1.0,
+       "poss": 64
       },
       "OffScreen": {
-       "ppp": 0.839,
-       "poss": 120
+       "ppp": 0.643,
+       "poss": 14
       },
       "Handoff": {
-       "ppp": 0.999,
-       "poss": 90
+       "ppp": 1.36,
+       "poss": 25
       },
       "Isolation": {
-       "ppp": 0.973,
-       "poss": 70
+       "ppp": 0.867,
+       "poss": 15
       }
      },
      "contest3": {
       "tight": {
-       "fg": 0.315,
-       "att": 60
+       "fg": 0.0,
+       "att": 2
       },
       "close": {
-       "fg": 0.361,
-       "att": 60
+       "fg": 0.5,
+       "att": 10
       },
       "open": {
-       "fg": 0.38,
-       "att": 60
+       "fg": 0.161,
+       "att": 31
       },
       "wide": {
-       "fg": 0.384,
-       "att": 60
+       "fg": 0.409,
+       "att": 88
       }
      }
     },
     {
      "slot": 3,
-     "name": "MIL SF",
+     "name": "Scottie Barnes",
      "pos": "SF",
+     "num": "4",
+     "height": 80,
      "zones": {
       "RA": {
-       "fg": 0.638,
-       "att": 150
+       "fg": 0.689,
+       "att": 74
       },
       "PAINT": {
-       "fg": 0.463,
-       "att": 90
+       "fg": 0.486,
+       "att": 70
       },
       "MID": {
-       "fg": 0.399,
-       "att": 90
+       "fg": 0.475,
+       "att": 101
       },
       "CORNER3": {
-       "fg": 0.371,
-       "att": 110
+       "fg": 0.286,
+       "att": 14
       },
       "ATB3": {
-       "fg": 0.336,
-       "att": 240
+       "fg": 0.314,
+       "att": 35
       }
      },
      "def": {
-      "perimeter": 0.954,
-      "interior": 1.015
+      "perimeter": 1.029,
+      "interior": 0.929
      },
-     "num": "7",
-     "height": 79,
      "playtypes": {
-      "Spotup": {
-       "ppp": 0.906,
-       "poss": 230
-      },
       "PRBallHandler": {
-       "ppp": 0.944,
-       "poss": 120
+       "ppp": 0.864,
+       "poss": 66
       },
-      "Isolation": {
-       "ppp": 0.826,
-       "poss": 80
+      "PRRollman": {
+       "ppp": 1.235,
+       "poss": 34
       },
-      "Cut": {
-       "ppp": 1.207,
-       "poss": 70
+      "Spotup": {
+       "ppp": 1.0,
+       "poss": 49
       },
       "OffScreen": {
-       "ppp": 1.022,
-       "poss": 60
+       "ppp": 1.389,
+       "poss": 18
+      },
+      "Isolation": {
+       "ppp": 0.595,
+       "poss": 37
       },
       "Postup": {
-       "ppp": 1.032,
-       "poss": 40
+       "ppp": 1.034,
+       "poss": 29
+      },
+      "Cut": {
+       "ppp": 1.467,
+       "poss": 30
       }
      },
      "contest3": {
-      "tight": {
-       "fg": 0.304,
-       "att": 60
-      },
       "close": {
-       "fg": 0.336,
-       "att": 60
+       "fg": 0.333,
+       "att": 3
       },
       "open": {
-       "fg": 0.352,
-       "att": 60
+       "fg": 0.318,
+       "att": 22
       },
       "wide": {
-       "fg": 0.374,
-       "att": 60
+       "fg": 0.292,
+       "att": 24
       }
      }
     },
     {
      "slot": 4,
-     "name": "MIL PF",
+     "name": "RJ Barrett",
      "pos": "PF",
+     "num": "9",
+     "height": 78,
      "zones": {
       "RA": {
-       "fg": 0.709,
-       "att": 210
+       "fg": 0.629,
+       "att": 89
       },
       "PAINT": {
-       "fg": 0.46,
-       "att": 110
+       "fg": 0.473,
+       "att": 55
       },
       "MID": {
-       "fg": 0.408,
-       "att": 70
+       "fg": 0.476,
+       "att": 21
       },
       "CORNER3": {
-       "fg": 0.385,
-       "att": 60
+       "fg": 0.1,
+       "att": 10
       },
       "ATB3": {
-       "fg": 0.349,
-       "att": 180
+       "fg": 0.312,
+       "att": 64
       }
      },
      "def": {
-      "perimeter": 1.007,
-      "interior": 0.981
+      "perimeter": 1.112,
+      "interior": 1.132
      },
-     "num": "21",
-     "height": 82,
      "playtypes": {
-      "Spotup": {
-       "ppp": 1.067,
-       "poss": 170
+      "PRBallHandler": {
+       "ppp": 0.886,
+       "poss": 79
       },
-      "PRRollman": {
-       "ppp": 0.979,
-       "poss": 110
+      "Spotup": {
+       "ppp": 1.0,
+       "poss": 54
+      },
+      "OffScreen": {
+       "ppp": 0.286,
+       "poss": 14
+      },
+      "Handoff": {
+       "ppp": 0.917,
+       "poss": 24
+      },
+      "Isolation": {
+       "ppp": 1.0,
+       "poss": 15
       },
       "Postup": {
-       "ppp": 0.87,
-       "poss": 90
+       "ppp": 1.125,
+       "poss": 16
       },
       "Cut": {
-       "ppp": 1.342,
-       "poss": 100
+       "ppp": 1.333,
+       "poss": 21
       }
      },
      "contest3": {
-      "tight": {
-       "fg": 0.311,
-       "att": 60
-      },
       "close": {
-       "fg": 0.319,
-       "att": 60
+       "fg": 0.333,
+       "att": 3
       },
       "open": {
-       "fg": 0.332,
-       "att": 60
+       "fg": 0.316,
+       "att": 38
       },
       "wide": {
-       "fg": 0.355,
-       "att": 60
+       "fg": 0.25,
+       "att": 32
       }
      }
     },
     {
      "slot": 5,
-     "name": "MIL C",
+     "name": "Jakob Poeltl",
      "pos": "C",
+     "num": "19",
+     "height": 84,
      "zones": {
       "RA": {
-       "fg": 0.696,
-       "att": 330
+       "fg": 0.677,
+       "att": 62
       },
       "PAINT": {
-       "fg": 0.429,
-       "att": 140
+       "fg": 0.432,
+       "att": 37
       },
       "MID": {
-       "fg": 0.443,
-       "att": 40
+       "fg": 0.545,
+       "att": 11
+      }
+     },
+     "def": {
+      "perimeter": 1.029,
+      "interior": 1.023
+     },
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.034,
+       "poss": 29
+      },
+      "Cut": {
+       "ppp": 1.239,
+       "poss": 46
+      }
+     },
+     "contest3": {}
+    }
+   ]
+  },
+  "MIA": {
+   "name": "Heat",
+   "coverage": "switch",
+   "allowed": {
+    "RA": 0.637,
+    "PAINT": 0.479,
+    "MID": 0.469,
+    "CORNER3": 0.376,
+    "ATB3": 0.379
+   },
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.844,
+     "poss": 256
+    },
+    "PRRollman": {
+     "ppp": 1.318,
+     "poss": 110
+    },
+    "Spotup": {
+     "ppp": 1.04,
+     "poss": 571
+    },
+    "OffScreen": {
+     "ppp": 1.149,
+     "poss": 87
+    },
+    "Handoff": {
+     "ppp": 0.964,
+     "poss": 112
+    },
+    "Isolation": {
+     "ppp": 1.026,
+     "poss": 195
+    },
+    "Postup": {
+     "ppp": 0.851,
+     "poss": 47
+    },
+    "Cut": {
+     "ppp": 1.395,
+     "poss": 167
+    }
+   },
+   "players": [
+    {
+     "slot": 1,
+     "name": "Davion Mitchell",
+     "pos": "PG",
+     "num": "2",
+     "height": 72,
+     "zones": {
+      "RA": {
+       "fg": 0.639,
+       "att": 72
+      },
+      "PAINT": {
+       "fg": 0.452,
+       "att": 42
+      },
+      "MID": {
+       "fg": 0.636,
+       "att": 11
       },
       "CORNER3": {
-       "fg": 0.4,
-       "att": 5
+       "fg": 0.529,
+       "att": 17
       },
       "ATB3": {
-       "fg": 0.373,
+       "fg": 0.417,
+       "att": 84
+      }
+     },
+     "def": {
+      "perimeter": 1.04,
+      "interior": 1.118
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.019,
+       "poss": 53
+      },
+      "Spotup": {
+       "ppp": 1.167,
+       "poss": 84
+      },
+      "Isolation": {
+       "ppp": 1.0,
+       "poss": 42
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.5,
+       "att": 2
+      },
+      "close": {
+       "fg": 0.0,
+       "att": 5
+      },
+      "open": {
+       "fg": 0.227,
+       "att": 22
+      },
+      "wide": {
+       "fg": 0.561,
+       "att": 66
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "name": "Pelle Larsson",
+     "pos": "SG",
+     "num": "9",
+     "height": 77,
+     "zones": {
+      "RA": {
+       "fg": 0.667,
+       "att": 39
+      },
+      "PAINT": {
+       "fg": 0.375,
+       "att": 24
+      },
+      "MID": {
+       "fg": 0.0,
+       "att": 2
+      },
+      "CORNER3": {
+       "fg": 0.5,
+       "att": 14
+      },
+      "ATB3": {
+       "fg": 0.41,
+       "att": 39
+      }
+     },
+     "def": {
+      "perimeter": 1.096,
+      "interior": 0.907
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.714,
+       "poss": 21
+      },
+      "Spotup": {
+       "ppp": 1.085,
+       "poss": 59
+      },
+      "Isolation": {
+       "ppp": 0.727,
+       "poss": 11
+      },
+      "Cut": {
+       "ppp": 1.647,
+       "poss": 17
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "open": {
+       "fg": 0.273,
+       "att": 11
+      },
+      "wide": {
+       "fg": 0.5,
        "att": 40
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "name": "Giannis Antetokounmpo",
+     "pos": "SF",
+     "num": "7",
+     "height": 83,
+     "zones": {
+      "RA": {
+       "fg": 0.732,
+       "att": 179
+      },
+      "PAINT": {
+       "fg": 0.576,
+       "att": 59
+      },
+      "MID": {
+       "fg": 0.434,
+       "att": 53
+      },
+      "CORNER3": {
+       "fg": 0.0,
+       "att": 2
+      },
+      "ATB3": {
+       "fg": 0.222,
+       "att": 36
+      }
+     },
+     "def": {
+      "perimeter": 1.007,
+      "interior": 0.922
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.467,
+       "poss": 15
+      },
+      "PRRollman": {
+       "ppp": 1.682,
+       "poss": 22
+      },
+      "Spotup": {
+       "ppp": 0.766,
+       "poss": 47
+      },
+      "Isolation": {
+       "ppp": 1.075,
+       "poss": 67
+      },
+      "Postup": {
+       "ppp": 0.945,
+       "poss": 73
+      },
+      "Cut": {
+       "ppp": 1.578,
+       "poss": 45
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.0,
+       "att": 2
+      },
+      "open": {
+       "fg": 0.333,
+       "att": 12
+      },
+      "wide": {
+       "fg": 0.143,
+       "att": 21
+      }
+     }
+    },
+    {
+     "slot": 4,
+     "name": "Andrew Wiggins",
+     "pos": "PF",
+     "num": "22",
+     "height": 78,
+     "zones": {
+      "RA": {
+       "fg": 0.68,
+       "att": 25
+      },
+      "PAINT": {
+       "fg": 0.469,
+       "att": 32
+      },
+      "MID": {
+       "fg": 0.583,
+       "att": 12
+      },
+      "CORNER3": {
+       "fg": 0.37,
+       "att": 27
+      },
+      "ATB3": {
+       "fg": 0.289,
+       "att": 45
+      }
+     },
+     "def": {
+      "perimeter": 1.101,
+      "interior": 1.039
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.154,
+       "poss": 13
+      },
+      "Spotup": {
+       "ppp": 1.031,
+       "poss": 65
+      },
+      "Postup": {
+       "ppp": 0.846,
+       "poss": 13
+      },
+      "Cut": {
+       "ppp": 1.6,
+       "poss": 10
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.3,
+       "att": 10
+      },
+      "open": {
+       "fg": 0.353,
+       "att": 34
+      },
+      "wide": {
+       "fg": 0.269,
+       "att": 26
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "name": "Bam Adebayo",
+     "pos": "C",
+     "num": "13",
+     "height": 81,
+     "zones": {
+      "RA": {
+       "fg": 0.726,
+       "att": 73
+      },
+      "PAINT": {
+       "fg": 0.638,
+       "att": 69
+      },
+      "MID": {
+       "fg": 0.359,
+       "att": 39
+      },
+      "CORNER3": {
+       "fg": 0.32,
+       "att": 25
+      },
+      "ATB3": {
+       "fg": 0.229,
+       "att": 35
+      }
+     },
+     "def": {
+      "perimeter": 1.058,
+      "interior": 0.903
+     },
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.121,
+       "poss": 33
+      },
+      "Spotup": {
+       "ppp": 0.793,
+       "poss": 58
+      },
+      "Isolation": {
+       "ppp": 1.158,
+       "poss": 19
+      },
+      "Postup": {
+       "ppp": 1.284,
+       "poss": 74
+      },
+      "Cut": {
+       "ppp": 1.395,
+       "poss": 38
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "open": {
+       "fg": 0.5,
+       "att": 8
+      },
+      "wide": {
+       "fg": 0.22,
+       "att": 50
+      }
+     }
+    }
+   ]
+  },
+  "BOS": {
+   "name": "Celtics",
+   "coverage": "switch",
+   "allowed": {
+    "RA": 0.642,
+    "PAINT": 0.418,
+    "MID": 0.436,
+    "CORNER3": 0.349,
+    "ATB3": 0.32
+   },
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.823,
+     "poss": 339
+    },
+    "PRRollman": {
+     "ppp": 1.018,
+     "poss": 112
+    },
+    "Spotup": {
+     "ppp": 0.97,
+     "poss": 690
+    },
+    "OffScreen": {
+     "ppp": 0.916,
+     "poss": 83
+    },
+    "Handoff": {
+     "ppp": 1.016,
+     "poss": 122
+    },
+    "Isolation": {
+     "ppp": 0.979,
+     "poss": 97
+    },
+    "Postup": {
+     "ppp": 0.884,
+     "poss": 69
+    },
+    "Cut": {
+     "ppp": 1.273,
+     "poss": 121
+    }
+   },
+   "players": [
+    {
+     "slot": 1,
+     "name": "Derrick White",
+     "pos": "PG",
+     "num": "9",
+     "height": 76,
+     "zones": {
+      "RA": {
+       "fg": 0.586,
+       "att": 29
+      },
+      "PAINT": {
+       "fg": 0.485,
+       "att": 66
+      },
+      "MID": {
+       "fg": 0.471,
+       "att": 17
+      },
+      "CORNER3": {
+       "fg": 0.364,
+       "att": 22
+      },
+      "ATB3": {
+       "fg": 0.301,
+       "att": 93
+      }
+     },
+     "def": {
+      "perimeter": 0.922,
+      "interior": 1.052
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.742,
+       "poss": 62
+      },
+      "Spotup": {
+       "ppp": 1.022,
+       "poss": 93
+      },
+      "Handoff": {
+       "ppp": 1.0,
+       "poss": 31
+      },
+      "Cut": {
+       "ppp": 1.6,
+       "poss": 10
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.308,
+       "att": 13
+      },
+      "open": {
+       "fg": 0.312,
+       "att": 48
+      },
+      "wide": {
+       "fg": 0.321,
+       "att": 53
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "name": "Payton Pritchard",
+     "pos": "SG",
+     "num": "11",
+     "height": 73,
+     "zones": {
+      "RA": {
+       "fg": 0.682,
+       "att": 22
+      },
+      "PAINT": {
+       "fg": 0.343,
+       "att": 35
+      },
+      "MID": {
+       "fg": 0.405,
+       "att": 37
+      },
+      "CORNER3": {
+       "fg": 0.412,
+       "att": 17
+      },
+      "ATB3": {
+       "fg": 0.347,
+       "att": 124
+      }
+     },
+     "def": {
+      "perimeter": 1.004,
+      "interior": 1.042
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.0,
+       "poss": 70
+      },
+      "Spotup": {
+       "ppp": 0.896,
+       "poss": 67
+      },
+      "OffScreen": {
+       "ppp": 1.2,
+       "poss": 10
+      },
+      "Handoff": {
+       "ppp": 1.0,
+       "poss": 27
+      },
+      "Isolation": {
+       "ppp": 1.108,
+       "poss": 37
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.5,
+       "att": 8
+      },
+      "open": {
+       "fg": 0.36,
+       "att": 50
+      },
+      "wide": {
+       "fg": 0.333,
+       "att": 81
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "name": "Jayson Tatum",
+     "pos": "SF",
+     "num": "0",
+     "height": 80,
+     "zones": {
+      "RA": {
+       "fg": 0.677,
+       "att": 96
+      },
+      "PAINT": {
+       "fg": 0.288,
+       "att": 52
+      },
+      "MID": {
+       "fg": 0.419,
+       "att": 74
+      },
+      "CORNER3": {
+       "fg": 0.214,
+       "att": 14
+      },
+      "ATB3": {
+       "fg": 0.333,
+       "att": 144
+      }
+     },
+     "def": {
+      "perimeter": 1.02,
+      "interior": 1.005
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.007,
+       "poss": 152
+      },
+      "PRRollman": {
+       "ppp": 1.2,
+       "poss": 20
+      },
+      "Spotup": {
+       "ppp": 1.083,
+       "poss": 48
+      },
+      "OffScreen": {
+       "ppp": 0.552,
+       "poss": 29
+      },
+      "Handoff": {
+       "ppp": 0.933,
+       "poss": 15
+      },
+      "Isolation": {
+       "ppp": 0.871,
+       "poss": 101
+      },
+      "Postup": {
+       "ppp": 1.0,
+       "poss": 39
+      },
+      "Cut": {
+       "ppp": 1.556,
+       "poss": 18
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 3
+      },
+      "close": {
+       "fg": 0.385,
+       "att": 52
+      },
+      "open": {
+       "fg": 0.313,
+       "att": 83
+      },
+      "wide": {
+       "fg": 0.263,
+       "att": 19
+      }
+     }
+    },
+    {
+     "slot": 4,
+     "name": "Paul George",
+     "pos": "PF",
+     "num": "13",
+     "height": 80,
+     "zones": {
+      "RA": {
+       "fg": 0.625,
+       "att": 40
+      },
+      "PAINT": {
+       "fg": 0.488,
+       "att": 41
+      },
+      "MID": {
+       "fg": 0.354,
+       "att": 48
+      },
+      "CORNER3": {
+       "fg": 0.423,
+       "att": 26
+      },
+      "ATB3": {
+       "fg": 0.411,
+       "att": 107
+      }
+     },
+     "def": {
+      "perimeter": 0.963,
+      "interior": 1.027
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.828,
+       "poss": 87
+      },
+      "Spotup": {
+       "ppp": 1.091,
+       "poss": 55
+      },
+      "OffScreen": {
+       "ppp": 1.714,
+       "poss": 28
+      },
+      "Handoff": {
+       "ppp": 1.036,
+       "poss": 28
+      },
+      "Isolation": {
+       "ppp": 0.667,
+       "poss": 36
+      },
+      "Postup": {
+       "ppp": 1.182,
+       "poss": 11
+      },
+      "Cut": {
+       "ppp": 1.231,
+       "poss": 13
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.365,
+       "att": 52
+      },
+      "open": {
+       "fg": 0.446,
+       "att": 56
+      },
+      "wide": {
+       "fg": 0.44,
+       "att": 25
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "name": "Neemias Queta",
+     "pos": "C",
+     "num": "88",
+     "height": 84,
+     "zones": {
+      "RA": {
+       "fg": 0.67,
+       "att": 91
+      },
+      "PAINT": {
+       "fg": 0.485,
+       "att": 33
+      },
+      "MID": {
+       "fg": 0.25,
+       "att": 4
+      },
+      "CORNER3": {
+       "fg": 0.714,
+       "att": 7
+      },
+      "ATB3": {
+       "fg": 0.0,
+       "att": 1
+      }
+     },
+     "def": {
+      "perimeter": 0.979,
+      "interior": 0.85
+     },
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.018,
+       "poss": 55
+      },
+      "Spotup": {
+       "ppp": 1.7,
+       "poss": 10
+      },
+      "Cut": {
+       "ppp": 1.184,
+       "poss": 49
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "wide": {
+       "fg": 0.714,
+       "att": 7
+      }
+     }
+    }
+   ]
+  },
+  "NYK": {
+   "name": "Knicks",
+   "coverage": "drop",
+   "allowed": {
+    "RA": 0.65,
+    "PAINT": 0.358,
+    "MID": 0.382,
+    "CORNER3": 0.359,
+    "ATB3": 0.331
+   },
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.806,
+     "poss": 324
+    },
+    "PRRollman": {
+     "ppp": 1.104,
+     "poss": 144
+    },
+    "Spotup": {
+     "ppp": 1.007,
+     "poss": 572
+    },
+    "OffScreen": {
+     "ppp": 0.823,
+     "poss": 96
+    },
+    "Handoff": {
+     "ppp": 0.793,
+     "poss": 116
+    },
+    "Isolation": {
+     "ppp": 0.913,
+     "poss": 126
+    },
+    "Postup": {
+     "ppp": 0.885,
+     "poss": 87
+    },
+    "Cut": {
+     "ppp": 1.278,
+     "poss": 126
+    }
+   },
+   "players": [
+    {
+     "slot": 1,
+     "name": "Jalen Brunson",
+     "pos": "PG",
+     "num": "11",
+     "height": 74,
+     "zones": {
+      "RA": {
+       "fg": 0.557,
+       "att": 70
+      },
+      "PAINT": {
+       "fg": 0.375,
+       "att": 88
+      },
+      "MID": {
+       "fg": 0.458,
+       "att": 107
+      },
+      "CORNER3": {
+       "fg": 0.467,
+       "att": 15
+      },
+      "ATB3": {
+       "fg": 0.368,
+       "att": 133
+      }
+     },
+     "def": {
+      "perimeter": 0.997,
+      "interior": 1.064
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.878,
+       "poss": 139
+      },
+      "Spotup": {
+       "ppp": 1.311,
+       "poss": 61
+      },
+      "OffScreen": {
+       "ppp": 1.19,
+       "poss": 42
+      },
+      "Handoff": {
+       "ppp": 1.085,
+       "poss": 59
+      },
+      "Isolation": {
+       "ppp": 0.724,
+       "poss": 87
+      },
+      "Postup": {
+       "ppp": 0.714,
+       "poss": 14
+      },
+      "Cut": {
+       "ppp": 1.118,
+       "poss": 17
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.5,
+       "att": 2
+      },
+      "close": {
+       "fg": 0.433,
+       "att": 30
+      },
+      "open": {
+       "fg": 0.373,
+       "att": 75
+      },
+      "wide": {
+       "fg": 0.394,
+       "att": 33
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "name": "Landry Shamet",
+     "pos": "SG",
+     "num": "44",
+     "height": 77,
+     "zones": {
+      "RA": {
+       "fg": 0.647,
+       "att": 34
+      },
+      "PAINT": {
+       "fg": 0.333,
+       "att": 6
+      },
+      "MID": {
+       "fg": 0.5,
+       "att": 10
+      },
+      "CORNER3": {
+       "fg": 0.472,
+       "att": 36
+      },
+      "ATB3": {
+       "fg": 0.449,
+       "att": 69
+      }
+     },
+     "def": {
+      "perimeter": 0.927,
+      "interior": 1.066
+     },
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.325,
+       "poss": 77
+      },
+      "OffScreen": {
+       "ppp": 1.923,
+       "poss": 13
+      },
+      "Handoff": {
+       "ppp": 0.941,
+       "poss": 17
+      },
+      "Cut": {
+       "ppp": 1.474,
+       "poss": 19
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 1.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.357,
+       "att": 14
+      },
+      "open": {
+       "fg": 0.469,
+       "att": 32
+      },
+      "wide": {
+       "fg": 0.472,
+       "att": 53
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "name": "Mikal Bridges",
+     "pos": "SF",
+     "num": "25",
+     "height": 78,
+     "zones": {
+      "RA": {
+       "fg": 0.676,
+       "att": 34
+      },
+      "PAINT": {
+       "fg": 0.464,
+       "att": 28
+      },
+      "MID": {
+       "fg": 0.429,
+       "att": 35
+      },
+      "CORNER3": {
+       "fg": 0.306,
+       "att": 36
+      },
+      "ATB3": {
+       "fg": 0.324,
+       "att": 34
+      }
+     },
+     "def": {
+      "perimeter": 0.911,
+      "interior": 0.941
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.667,
+       "poss": 18
+      },
+      "Spotup": {
+       "ppp": 0.972,
+       "poss": 72
+      },
+      "Handoff": {
+       "ppp": 0.769,
+       "poss": 13
+      },
+      "Cut": {
+       "ppp": 1.4,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.286,
+       "att": 14
+      },
+      "open": {
+       "fg": 0.343,
+       "att": 35
+      },
+      "wide": {
+       "fg": 0.333,
+       "att": 18
+      }
+     }
+    },
+    {
+     "slot": 4,
+     "name": "OG Anunoby",
+     "pos": "PF",
+     "num": "8",
+     "height": 79,
+     "zones": {
+      "RA": {
+       "fg": 0.582,
+       "att": 67
+      },
+      "PAINT": {
+       "fg": 0.167,
+       "att": 12
+      },
+      "MID": {
+       "fg": 0.308,
+       "att": 13
+      },
+      "CORNER3": {
+       "fg": 0.325,
+       "att": 40
+      },
+      "ATB3": {
+       "fg": 0.309,
+       "att": 55
+      }
+     },
+     "def": {
+      "perimeter": 1.015,
+      "interior": 1.121
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.875,
+       "poss": 16
+      },
+      "PRRollman": {
+       "ppp": 1.389,
+       "poss": 18
+      },
+      "Spotup": {
+       "ppp": 1.0,
+       "poss": 79
+      },
+      "OffScreen": {
+       "ppp": 1.0,
+       "poss": 27
+      },
+      "Handoff": {
+       "ppp": 1.0,
+       "poss": 14
+      },
+      "Cut": {
+       "ppp": 1.263,
+       "poss": 19
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.136,
+       "att": 22
+      },
+      "open": {
+       "fg": 0.362,
+       "att": 47
+      },
+      "wide": {
+       "fg": 0.368,
+       "att": 19
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "name": "Karl-Anthony Towns",
+     "pos": "C",
+     "num": "32",
+     "height": 84,
+     "zones": {
+      "RA": {
+       "fg": 0.643,
+       "att": 126
+      },
+      "PAINT": {
+       "fg": 0.536,
+       "att": 28
+      },
+      "MID": {
+       "fg": 0.542,
+       "att": 24
+      },
+      "CORNER3": {
+       "fg": 0.25,
+       "att": 4
+      },
+      "ATB3": {
+       "fg": 0.394,
+       "att": 94
       }
      },
      "def": {
       "perimeter": 1.077,
-      "interior": 0.945
+      "interior": 0.872
      },
-     "num": "34",
-     "height": 84,
      "playtypes": {
       "PRRollman": {
-       "ppp": 1.06,
-       "poss": 240
-      },
-      "Cut": {
-       "ppp": 1.244,
-       "poss": 170
-      },
-      "Postup": {
-       "ppp": 1.091,
-       "poss": 110
+       "ppp": 1.146,
+       "poss": 82
       },
       "Spotup": {
-       "ppp": 0.899,
-       "poss": 20
+       "ppp": 1.078,
+       "poss": 64
+      },
+      "Isolation": {
+       "ppp": 1.429,
+       "poss": 35
+      },
+      "Postup": {
+       "ppp": 1.0,
+       "poss": 22
+      },
+      "Cut": {
+       "ppp": 1.519,
+       "poss": 27
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "open": {
+       "fg": 0.405,
+       "att": 37
+      },
+      "wide": {
+       "fg": 0.411,
+       "att": 56
       }
      }
     }
-   ],
+   ]
+  },
+  "CLE": {
+   "name": "Cavaliers",
+   "coverage": "drop",
+   "allowed": {
+    "RA": 0.639,
+    "PAINT": 0.427,
+    "MID": 0.393,
+    "CORNER3": 0.396,
+    "ATB3": 0.356
+   },
    "playtypesAllowed": {
     "PRBallHandler": {
-     "ppp": 0.926,
-     "poss": 500
+     "ppp": 0.851,
+     "poss": 295
     },
     "PRRollman": {
-     "ppp": 1.044,
-     "poss": 500
+     "ppp": 1.235,
+     "poss": 102
     },
     "Spotup": {
-     "ppp": 1.059,
-     "poss": 500
+     "ppp": 1.003,
+     "poss": 585
     },
     "OffScreen": {
-     "ppp": 0.942,
-     "poss": 500
+     "ppp": 1.074,
+     "poss": 68
     },
     "Handoff": {
-     "ppp": 0.981,
-     "poss": 500
+     "ppp": 0.956,
+     "poss": 114
     },
     "Isolation": {
-     "ppp": 0.962,
-     "poss": 500
+     "ppp": 0.944,
+     "poss": 178
     },
     "Postup": {
-     "ppp": 1.031,
-     "poss": 500
+     "ppp": 0.972,
+     "poss": 106
     },
     "Cut": {
-     "ppp": 1.36,
-     "poss": 500
+     "ppp": 1.286,
+     "poss": 161
     }
-   }
+   },
+   "players": [
+    {
+     "slot": 1,
+     "name": "James Harden",
+     "pos": "PG",
+     "num": "1",
+     "height": 76,
+     "zones": {
+      "RA": {
+       "fg": 0.5,
+       "att": 54
+      },
+      "PAINT": {
+       "fg": 0.333,
+       "att": 39
+      },
+      "MID": {
+       "fg": 0.435,
+       "att": 23
+      },
+      "CORNER3": {
+       "fg": 0.542,
+       "att": 24
+      },
+      "ATB3": {
+       "fg": 0.345,
+       "att": 113
+      }
+     },
+     "def": {
+      "perimeter": 1.029,
+      "interior": 1.018
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.832,
+       "poss": 95
+      },
+      "Spotup": {
+       "ppp": 1.3,
+       "poss": 50
+      },
+      "Handoff": {
+       "ppp": 0.583,
+       "poss": 12
+      },
+      "Isolation": {
+       "ppp": 1.193,
+       "poss": 119
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 4
+      },
+      "close": {
+       "fg": 0.434,
+       "att": 53
+      },
+      "open": {
+       "fg": 0.381,
+       "att": 42
+      },
+      "wide": {
+       "fg": 0.323,
+       "att": 31
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "name": "Donovan Mitchell",
+     "pos": "SG",
+     "num": "45",
+     "height": 74,
+     "zones": {
+      "RA": {
+       "fg": 0.684,
+       "att": 95
+      },
+      "PAINT": {
+       "fg": 0.529,
+       "att": 70
+      },
+      "MID": {
+       "fg": 0.467,
+       "att": 45
+      },
+      "CORNER3": {
+       "fg": 0.357,
+       "att": 14
+      },
+      "ATB3": {
+       "fg": 0.344,
+       "att": 122
+      }
+     },
+     "def": {
+      "perimeter": 1.0,
+      "interior": 1.042
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.969,
+       "poss": 162
+      },
+      "Spotup": {
+       "ppp": 1.222,
+       "poss": 54
+      },
+      "OffScreen": {
+       "ppp": 0.963,
+       "poss": 27
+      },
+      "Handoff": {
+       "ppp": 1.0,
+       "poss": 39
+      },
+      "Isolation": {
+       "ppp": 0.882,
+       "poss": 51
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.286,
+       "att": 28
+      },
+      "open": {
+       "fg": 0.366,
+       "att": 71
+      },
+      "wide": {
+       "fg": 0.355,
+       "att": 31
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "name": "Peyton Watson",
+     "pos": "SF",
+     "num": "8",
+     "height": 79,
+     "zones": {
+      "RA": {
+       "fg": 0.556,
+       "att": 54
+      },
+      "PAINT": {
+       "fg": 0.375,
+       "att": 24
+      },
+      "MID": {
+       "fg": 0.286,
+       "att": 14
+      },
+      "CORNER3": {
+       "fg": 0.333,
+       "att": 36
+      },
+      "ATB3": {
+       "fg": 0.258,
+       "att": 31
+      }
+     },
+     "def": {
+      "perimeter": 0.971,
+      "interior": 0.85
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.722,
+       "poss": 18
+      },
+      "PRRollman": {
+       "ppp": 1.0,
+       "poss": 11
+      },
+      "Spotup": {
+       "ppp": 0.861,
+       "poss": 72
+      },
+      "Cut": {
+       "ppp": 0.929,
+       "poss": 14
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.5,
+       "att": 4
+      },
+      "open": {
+       "fg": 0.394,
+       "att": 33
+      },
+      "wide": {
+       "fg": 0.2,
+       "att": 25
+      }
+     }
+    },
+    {
+     "slot": 4,
+     "name": "Meleek Thomas",
+     "pos": "PF",
+     "num": "15",
+     "height": 75,
+     "zones": {
+      "RA": {
+       "fg": 0.61,
+       "att": 41
+      },
+      "PAINT": {
+       "fg": 0.455,
+       "att": 22
+      },
+      "MID": {
+       "fg": 0.526,
+       "att": 19
+      },
+      "CORNER3": {
+       "fg": 0.425,
+       "att": 40
+      },
+      "ATB3": {
+       "fg": 0.434,
+       "att": 53
+      }
+     },
+     "def": {
+      "perimeter": 0.968,
+      "interior": 1.15
+     },
+     "playtypes": {},
+     "contest3": {
+      "open": {
+       "fg": 0.389,
+       "att": 18
+      },
+      "wide": {
+       "fg": 0.443,
+       "att": 70
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "name": "Jarrett Allen",
+     "pos": "C",
+     "num": "31",
+     "height": 81,
+     "zones": {
+      "RA": {
+       "fg": 0.706,
+       "att": 102
+      },
+      "PAINT": {
+       "fg": 0.35,
+       "att": 20
+      },
+      "MID": {
+       "fg": 0.6,
+       "att": 10
+      },
+      "ATB3": {
+       "fg": 0.6,
+       "att": 5
+      }
+     },
+     "def": {
+      "perimeter": 1.098,
+      "interior": 0.951
+     },
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.109,
+       "poss": 46
+      },
+      "Postup": {
+       "ppp": 0.909,
+       "poss": 11
+      },
+      "Cut": {
+       "ppp": 1.444,
+       "poss": 45
+      }
+     },
+     "contest3": {
+      "wide": {
+       "fg": 0.6,
+       "att": 5
+      }
+     }
+    }
+   ]
+  },
+  "MIL": {
+   "name": "Bucks",
+   "coverage": "hedge",
+   "allowed": {
+    "RA": 0.637,
+    "PAINT": 0.402,
+    "MID": 0.474,
+    "CORNER3": 0.373,
+    "ATB3": 0.354
+   },
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.96,
+     "poss": 372
+    },
+    "PRRollman": {
+     "ppp": 1.195,
+     "poss": 128
+    },
+    "Spotup": {
+     "ppp": 1.035,
+     "poss": 623
+    },
+    "OffScreen": {
+     "ppp": 1.103,
+     "poss": 107
+    },
+    "Handoff": {
+     "ppp": 0.939,
+     "poss": 165
+    },
+    "Isolation": {
+     "ppp": 1.058,
+     "poss": 137
+    },
+    "Postup": {
+     "ppp": 1.094,
+     "poss": 64
+    },
+    "Cut": {
+     "ppp": 1.297,
+     "poss": 175
+    }
+   },
+   "players": [
+    {
+     "slot": 1,
+     "name": "Tyler Herro",
+     "pos": "PG",
+     "num": "11",
+     "height": 77,
+     "zones": {
+      "RA": {
+       "fg": 0.613,
+       "att": 75
+      },
+      "PAINT": {
+       "fg": 0.506,
+       "att": 79
+      },
+      "MID": {
+       "fg": 0.308,
+       "att": 26
+      },
+      "CORNER3": {
+       "fg": 0.583,
+       "att": 24
+      },
+      "ATB3": {
+       "fg": 0.358,
+       "att": 120
+      }
+     },
+     "def": {
+      "perimeter": 0.921,
+      "interior": 1.057
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.026,
+       "poss": 114
+      },
+      "Spotup": {
+       "ppp": 1.083,
+       "poss": 84
+      },
+      "OffScreen": {
+       "ppp": 1.048,
+       "poss": 21
+      },
+      "Handoff": {
+       "ppp": 1.324,
+       "poss": 34
+      },
+      "Isolation": {
+       "ppp": 0.75,
+       "poss": 36
+      },
+      "Cut": {
+       "ppp": 1.333,
+       "poss": 12
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 1.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.258,
+       "att": 31
+      },
+      "open": {
+       "fg": 0.269,
+       "att": 52
+      },
+      "wide": {
+       "fg": 0.571,
+       "att": 56
+      }
+     }
+    },
+    {
+     "slot": 2,
+     "name": "Jaime Jaquez Jr.",
+     "pos": "SG",
+     "num": "24",
+     "height": 79,
+     "zones": {
+      "RA": {
+       "fg": 0.671,
+       "att": 73
+      },
+      "PAINT": {
+       "fg": 0.347,
+       "att": 49
+      },
+      "MID": {
+       "fg": 0.353,
+       "att": 17
+      },
+      "CORNER3": {
+       "fg": 0.368,
+       "att": 38
+      },
+      "ATB3": {
+       "fg": 0.4,
+       "att": 50
+      }
+     },
+     "def": {
+      "perimeter": 1.057,
+      "interior": 1.15
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.4,
+       "poss": 30
+      },
+      "Spotup": {
+       "ppp": 1.214,
+       "poss": 84
+      },
+      "Postup": {
+       "ppp": 1.091,
+       "poss": 11
+      },
+      "Cut": {
+       "ppp": 1.25,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 0.3,
+       "att": 10
+      },
+      "open": {
+       "fg": 0.457,
+       "att": 35
+      },
+      "wide": {
+       "fg": 0.357,
+       "att": 42
+      }
+     }
+    },
+    {
+     "slot": 3,
+     "name": "Brayden Burries",
+     "pos": "SF",
+     "num": "0",
+     "height": 76,
+     "zones": {
+      "RA": {
+       "fg": 0.674,
+       "att": 46
+      },
+      "PAINT": {
+       "fg": 0.481,
+       "att": 52
+      },
+      "MID": {
+       "fg": 0.476,
+       "att": 21
+      },
+      "CORNER3": {
+       "fg": 0.318,
+       "att": 22
+      },
+      "ATB3": {
+       "fg": 0.293,
+       "att": 58
+      }
+     },
+     "def": {
+      "perimeter": 1.026,
+      "interior": 1.079
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.78,
+       "poss": 82
+      },
+      "Spotup": {
+       "ppp": 1.059,
+       "poss": 68
+      },
+      "Handoff": {
+       "ppp": 1.231,
+       "poss": 13
+      },
+      "Isolation": {
+       "ppp": 1.059,
+       "poss": 17
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.111,
+       "att": 9
+      },
+      "open": {
+       "fg": 0.27,
+       "att": 37
+      },
+      "wide": {
+       "fg": 0.4,
+       "att": 30
+      }
+     }
+    },
+    {
+     "slot": 4,
+     "name": "Kyle Kuzma",
+     "pos": "PF",
+     "num": "18",
+     "height": 80,
+     "zones": {
+      "RA": {
+       "fg": 0.653,
+       "att": 72
+      },
+      "PAINT": {
+       "fg": 0.435,
+       "att": 23
+      },
+      "MID": {
+       "fg": 0.167,
+       "att": 12
+      },
+      "CORNER3": {
+       "fg": 0.371,
+       "att": 35
+      },
+      "ATB3": {
+       "fg": 0.324,
+       "att": 74
+      }
+     },
+     "def": {
+      "perimeter": 0.946,
+      "interior": 1.012
+     },
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.556,
+       "poss": 18
+      },
+      "PRRollman": {
+       "ppp": 1.25,
+       "poss": 20
+      },
+      "Spotup": {
+       "ppp": 0.946,
+       "poss": 111
+      },
+      "Cut": {
+       "ppp": 1.438,
+       "poss": 16
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.0,
+       "att": 1
+      },
+      "close": {
+       "fg": 0.091,
+       "att": 11
+      },
+      "open": {
+       "fg": 0.312,
+       "att": 64
+      },
+      "wide": {
+       "fg": 0.485,
+       "att": 33
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "name": "Myles Turner",
+     "pos": "C",
+     "num": "3",
+     "height": 83,
+     "zones": {
+      "RA": {
+       "fg": 0.76,
+       "att": 25
+      },
+      "PAINT": {
+       "fg": 0.3,
+       "att": 10
+      },
+      "MID": {
+       "fg": 0.278,
+       "att": 18
+      },
+      "CORNER3": {
+       "fg": 0.4,
+       "att": 15
+      },
+      "ATB3": {
+       "fg": 0.304,
+       "att": 69
+      }
+     },
+     "def": {
+      "perimeter": 0.987,
+      "interior": 0.85
+     },
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.133,
+       "poss": 45
+      },
+      "Spotup": {
+       "ppp": 0.859,
+       "poss": 64
+      },
+      "Cut": {
+       "ppp": 0.786,
+       "poss": 14
+      }
+     },
+     "contest3": {
+      "close": {
+       "fg": 1.0,
+       "att": 1
+      },
+      "open": {
+       "fg": 0.211,
+       "att": 19
+      },
+      "wide": {
+       "fg": 0.322,
+       "att": 59
+      }
+     }
+    }
+   ]
   }
  }
 }

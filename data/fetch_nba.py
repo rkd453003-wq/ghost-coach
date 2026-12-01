@@ -34,6 +34,7 @@ ZONE_MAP = {
 }
 ZONES = ["RA", "PAINT", "MID", "CORNER3", "ATB3"]
 PLAY_TYPES = ["PRBallHandler", "PRRollman", "Spotup", "OffScreen", "Handoff", "Isolation", "Postup", "Cut"]
+PLAY_TYPE_CANON = {pt.lower(): pt for pt in PLAY_TYPES}  # the site returns e.g. "PRRollMan"
 CONTEST_RANGES = {  # NBA.com closest-defender buckets -> our keys
     "0-2 Feet - Very Tight": "tight",
     "2-4 Feet - Tight": "close",
@@ -117,6 +118,26 @@ def height_inches(text: str | None) -> int | None:
         return None
 
 
+def plusminus(row: dict) -> float | None:
+    """Opponent FG% vs normal. The column is PCT_PLUSMINUS overall but PLUSMINUS by category."""
+    for key in ("PCT_PLUSMINUS", "PLUSMINUS"):
+        if row.get(key) is not None:
+            return row[key]
+    return next((v for k, v in row.items() if k.endswith("PLUSMINUS") and v is not None), None)
+
+
+def pick_lineup(by_minutes: list[dict], positions: dict) -> list[dict]:
+    """Top five by minutes, but make sure someone can screen and roll: if none of
+    them is a centre, swap the fifth for the team's highest-minute centre."""
+    top = by_minutes[:5]
+    is_big = lambda p: "C" in str(positions.get(p["PLAYER_ID"], ""))
+    if not any(is_big(p) for p in top):
+        big = next((p for p in by_minutes[5:] if is_big(p)), None)
+        if big:
+            top = top[:4] + [big]
+    return top
+
+
 def order_lineup(players: list[dict]) -> list[dict]:
     """Five players -> slot order 1..5 by listed position, guards first."""
     return sorted(players, key=lambda p: POSITION_ORDER.get(p["position"], 3))
@@ -138,7 +159,8 @@ def playtype_table(rows_: list[dict], key: str) -> dict:
     for r in rows_:
         if not r.get("POSS"):
             continue
-        out.setdefault(r[key], {})[r["PLAY_TYPE"]] = {"ppp": round(float(r["PPP"]), 3), "poss": int(r["POSS"])}
+        pt = PLAY_TYPE_CANON.get(str(r["PLAY_TYPE"]).lower(), r["PLAY_TYPE"])
+        out.setdefault(r[key], {})[pt] = {"ppp": round(float(r["PPP"]), 3), "poss": int(r["POSS"])}
     return out
 
 
@@ -147,7 +169,7 @@ def league_playtypes(rows_: list[dict]) -> dict:
     pts: dict = {}
     poss: dict = {}
     for r in rows_:
-        pt = r["PLAY_TYPE"]
+        pt = PLAY_TYPE_CANON.get(str(r["PLAY_TYPE"]).lower(), r["PLAY_TYPE"])
         pts[pt] = pts.get(pt, 0) + float(r.get("PTS") or 0)
         poss[pt] = poss.get(pt, 0) + float(r.get("POSS") or 0)
     return {pt: round(pts[pt] / poss[pt], 3) for pt in pts if poss[pt]}
@@ -194,7 +216,7 @@ def fetch(season: str, abbrs: list[str]) -> dict:
     defend = {}
     for category, kind in (("3 Pointers", "perimeter"), ("Less Than 6Ft", "interior")):
         for r in rows(leaguedashptdefend.LeagueDashPtDefend(season=season, defense_category=category, timeout=30)):
-            defend.setdefault(r["CLOSE_DEF_PERSON_ID"], {})[kind] = defender_rating(r.get("PCT_PLUSMINUS"))
+            defend.setdefault(r["CLOSE_DEF_PERSON_ID"], {})[kind] = defender_rating(plusminus(r))
         time.sleep(PAUSE)
 
     team_def = {}
@@ -256,7 +278,8 @@ def fetch(season: str, abbrs: list[str]) -> dict:
         stats = rows(leaguedashplayerstats.LeagueDashPlayerStats(season=season, team_id_nullable=tid,
                                                                   per_mode_detailed="Totals", timeout=30))
         time.sleep(PAUSE)
-        top = sorted((s for s in stats if s["PLAYER_ID"] in roster), key=lambda s: s["MIN"], reverse=True)[:5]
+        by_minutes = sorted((s for s in stats if s["PLAYER_ID"] in roster), key=lambda s: s["MIN"], reverse=True)
+        top = pick_lineup(by_minutes, {pid: r.get("POSITION") for pid, r in roster.items()})
         lineup = order_lineup([{"id": s["PLAYER_ID"], "name": s["PLAYER_NAME"],
                                 "position": roster[s["PLAYER_ID"]].get("POSITION") or "F",
                                 "num": roster[s["PLAYER_ID"]].get("NUM"),

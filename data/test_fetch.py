@@ -7,7 +7,9 @@ from fetch_nba import (
     league_playtypes,
     order_lineup,
     parse_team_shot_locations,
+    pick_lineup,
     playtype_table,
+    plusminus,
     result_rows,
     zone_stats,
 )
@@ -98,3 +100,24 @@ def test_contest_buckets():
         {"CLOSE_DEF_DIST_RANGE": "Unknown", "FG3M": 1, "FG3A": 1},
     ]
     assert contest_buckets(rows) == {"tight": {"fg": 0.3, "att": 100}, "wide": {"fg": 0.45, "att": 100}}
+
+
+def test_playtype_names_are_normalised():
+    rows = [{"TEAM_ID": 1, "PLAY_TYPE": "PRRollMan", "PPP": 1.2, "POSS": 50, "PTS": 60}]
+    assert playtype_table(rows, "TEAM_ID") == {1: {"PRRollman": {"ppp": 1.2, "poss": 50}}}
+    assert league_playtypes(rows) == {"PRRollman": 1.2}
+
+
+def test_plusminus_column_by_category():
+    assert plusminus({"PCT_PLUSMINUS": -0.02}) == -0.02
+    assert plusminus({"PLUSMINUS": 0.015}) == 0.015
+    assert plusminus({"NS_FG3_PCT": 0.35, "FG3_PLUSMINUS": -0.03}) == -0.03
+    assert plusminus({"D_FG_PCT": 0.4}) is None
+
+
+def test_lineup_always_has_a_big():
+    ps = [{"PLAYER_ID": i} for i in range(8)]
+    pos = {0: "G", 1: "G", 2: "G", 3: "F", 4: "G-F", 5: "F", 6: "C", 7: "C"}
+    assert [p["PLAYER_ID"] for p in pick_lineup(ps, pos)] == [0, 1, 2, 3, 6]
+    pos[2] = "F-C"
+    assert [p["PLAYER_ID"] for p in pick_lineup(ps, pos)] == [0, 1, 2, 3, 4]
