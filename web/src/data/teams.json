@@ -8,6 +8,22 @@
   "CORNER3": 0.385,
   "ATB3": 0.355
  },
+ "leaguePlaytypes": {
+  "PRBallHandler": 0.93,
+  "PRRollman": 1.1,
+  "Spotup": 1.04,
+  "OffScreen": 0.98,
+  "Handoff": 0.95,
+  "Isolation": 0.95,
+  "Postup": 0.97,
+  "Cut": 1.3
+ },
+ "leagueContest3": {
+  "tight": 0.315,
+  "close": 0.335,
+  "open": 0.355,
+  "wide": 0.38
+ },
  "teams": {
   "TOR": {
    "name": "Toronto",
@@ -49,6 +65,48 @@
      "def": {
       "perimeter": 0.976,
       "interior": 1.083
+     },
+     "num": "3",
+     "height": 75,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.947,
+       "poss": 520
+      },
+      "Isolation": {
+       "ppp": 0.998,
+       "poss": 140
+      },
+      "Spotup": {
+       "ppp": 0.891,
+       "poss": 110
+      },
+      "Handoff": {
+       "ppp": 0.884,
+       "poss": 60
+      },
+      "OffScreen": {
+       "ppp": 1.081,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.327,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.322,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.375,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.375,
+       "att": 60
+      }
      }
     },
     {
@@ -80,6 +138,48 @@
      "def": {
       "perimeter": 0.964,
       "interior": 1.077
+     },
+     "num": "11",
+     "height": 77,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.876,
+       "poss": 260
+      },
+      "Spotup": {
+       "ppp": 0.916,
+       "poss": 220
+      },
+      "OffScreen": {
+       "ppp": 1.064,
+       "poss": 120
+      },
+      "Handoff": {
+       "ppp": 0.96,
+       "poss": 90
+      },
+      "Isolation": {
+       "ppp": 0.861,
+       "poss": 70
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.28,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.305,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.339,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.359,
+       "att": 60
+      }
      }
     },
     {
@@ -111,6 +211,52 @@
      "def": {
       "perimeter": 0.963,
       "interior": 1.005
+     },
+     "num": "7",
+     "height": 78,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 0.92,
+       "poss": 230
+      },
+      "PRBallHandler": {
+       "ppp": 1.02,
+       "poss": 120
+      },
+      "Isolation": {
+       "ppp": 1.012,
+       "poss": 80
+      },
+      "Cut": {
+       "ppp": 1.214,
+       "poss": 70
+      },
+      "OffScreen": {
+       "ppp": 0.929,
+       "poss": 60
+      },
+      "Postup": {
+       "ppp": 0.846,
+       "poss": 40
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.333,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.356,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.371,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.404,
+       "att": 60
+      }
      }
     },
     {
@@ -142,6 +288,44 @@
      "def": {
       "perimeter": 1.02,
       "interior": 0.973
+     },
+     "num": "21",
+     "height": 81,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.023,
+       "poss": 170
+      },
+      "PRRollman": {
+       "ppp": 1.183,
+       "poss": 110
+      },
+      "Postup": {
+       "ppp": 0.986,
+       "poss": 90
+      },
+      "Cut": {
+       "ppp": 1.186,
+       "poss": 100
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.323,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.375,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.4,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.416,
+       "att": 60
+      }
      }
     },
     {
@@ -173,9 +357,63 @@
      "def": {
       "perimeter": 1.083,
       "interior": 0.912
+     },
+     "num": "34",
+     "height": 83,
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.016,
+       "poss": 240
+      },
+      "Cut": {
+       "ppp": 1.292,
+       "poss": 170
+      },
+      "Postup": {
+       "ppp": 1.041,
+       "poss": 110
+      },
+      "Spotup": {
+       "ppp": 1.121,
+       "poss": 20
+      }
      }
     }
-   ]
+   ],
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.972,
+     "poss": 500
+    },
+    "PRRollman": {
+     "ppp": 1.076,
+     "poss": 500
+    },
+    "Spotup": {
+     "ppp": 1.004,
+     "poss": 500
+    },
+    "OffScreen": {
+     "ppp": 1.025,
+     "poss": 500
+    },
+    "Handoff": {
+     "ppp": 0.896,
+     "poss": 500
+    },
+    "Isolation": {
+     "ppp": 0.947,
+     "poss": 500
+    },
+    "Postup": {
+     "ppp": 0.978,
+     "poss": 500
+    },
+    "Cut": {
+     "ppp": 1.316,
+     "poss": 500
+    }
+   }
   },
   "MIA": {
    "name": "Miami",
@@ -217,6 +455,48 @@
      "def": {
       "perimeter": 0.965,
       "interior": 1.106
+     },
+     "num": "3",
+     "height": 76,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.797,
+       "poss": 520
+      },
+      "Isolation": {
+       "ppp": 0.941,
+       "poss": 140
+      },
+      "Spotup": {
+       "ppp": 1.098,
+       "poss": 110
+      },
+      "Handoff": {
+       "ppp": 0.829,
+       "poss": 60
+      },
+      "OffScreen": {
+       "ppp": 0.919,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.304,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.327,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.347,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.366,
+       "att": 60
+      }
      }
     },
     {
@@ -248,6 +528,48 @@
      "def": {
       "perimeter": 0.992,
       "interior": 1.093
+     },
+     "num": "11",
+     "height": 76,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.799,
+       "poss": 260
+      },
+      "Spotup": {
+       "ppp": 1.034,
+       "poss": 220
+      },
+      "OffScreen": {
+       "ppp": 1.058,
+       "poss": 120
+      },
+      "Handoff": {
+       "ppp": 1.027,
+       "poss": 90
+      },
+      "Isolation": {
+       "ppp": 0.808,
+       "poss": 70
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.269,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.322,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.31,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.346,
+       "att": 60
+      }
      }
     },
     {
@@ -279,6 +601,52 @@
      "def": {
       "perimeter": 0.988,
       "interior": 1.017
+     },
+     "num": "7",
+     "height": 80,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 0.921,
+       "poss": 230
+      },
+      "PRBallHandler": {
+       "ppp": 1.037,
+       "poss": 120
+      },
+      "Isolation": {
+       "ppp": 0.872,
+       "poss": 80
+      },
+      "Cut": {
+       "ppp": 1.213,
+       "poss": 70
+      },
+      "OffScreen": {
+       "ppp": 1.081,
+       "poss": 60
+      },
+      "Postup": {
+       "ppp": 0.868,
+       "poss": 40
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.276,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.329,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.341,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.37,
+       "att": 60
+      }
      }
     },
     {
@@ -310,6 +678,44 @@
      "def": {
       "perimeter": 1.018,
       "interior": 0.988
+     },
+     "num": "21",
+     "height": 82,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.037,
+       "poss": 170
+      },
+      "PRRollman": {
+       "ppp": 1.03,
+       "poss": 110
+      },
+      "Postup": {
+       "ppp": 1.072,
+       "poss": 90
+      },
+      "Cut": {
+       "ppp": 1.181,
+       "poss": 100
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.314,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.333,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.36,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.375,
+       "att": 60
+      }
      }
     },
     {
@@ -341,9 +747,63 @@
      "def": {
       "perimeter": 1.042,
       "interior": 0.929
+     },
+     "num": "34",
+     "height": 84,
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 0.971,
+       "poss": 240
+      },
+      "Cut": {
+       "ppp": 1.156,
+       "poss": 170
+      },
+      "Postup": {
+       "ppp": 0.862,
+       "poss": 110
+      },
+      "Spotup": {
+       "ppp": 0.917,
+       "poss": 20
+      }
      }
     }
-   ]
+   ],
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.914,
+     "poss": 500
+    },
+    "PRRollman": {
+     "ppp": 1.163,
+     "poss": 500
+    },
+    "Spotup": {
+     "ppp": 0.975,
+     "poss": 500
+    },
+    "OffScreen": {
+     "ppp": 0.979,
+     "poss": 500
+    },
+    "Handoff": {
+     "ppp": 0.886,
+     "poss": 500
+    },
+    "Isolation": {
+     "ppp": 0.93,
+     "poss": 500
+    },
+    "Postup": {
+     "ppp": 1.039,
+     "poss": 500
+    },
+    "Cut": {
+     "ppp": 1.247,
+     "poss": 500
+    }
+   }
   },
   "BOS": {
    "name": "Boston",
@@ -385,6 +845,48 @@
      "def": {
       "perimeter": 0.994,
       "interior": 1.1
+     },
+     "num": "3",
+     "height": 76,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.94,
+       "poss": 520
+      },
+      "Isolation": {
+       "ppp": 1.045,
+       "poss": 140
+      },
+      "Spotup": {
+       "ppp": 1.011,
+       "poss": 110
+      },
+      "Handoff": {
+       "ppp": 1.063,
+       "poss": 60
+      },
+      "OffScreen": {
+       "ppp": 1.025,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.327,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.372,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.359,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.402,
+       "att": 60
+      }
      }
     },
     {
@@ -416,6 +918,48 @@
      "def": {
       "perimeter": 0.977,
       "interior": 1.098
+     },
+     "num": "11",
+     "height": 77,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.054,
+       "poss": 260
+      },
+      "Spotup": {
+       "ppp": 1.123,
+       "poss": 220
+      },
+      "OffScreen": {
+       "ppp": 1.121,
+       "poss": 120
+      },
+      "Handoff": {
+       "ppp": 1.026,
+       "poss": 90
+      },
+      "Isolation": {
+       "ppp": 1.1,
+       "poss": 70
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.324,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.345,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.355,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.379,
+       "att": 60
+      }
      }
     },
     {
@@ -447,6 +991,52 @@
      "def": {
       "perimeter": 0.956,
       "interior": 1.035
+     },
+     "num": "7",
+     "height": 80,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.181,
+       "poss": 230
+      },
+      "PRBallHandler": {
+       "ppp": 0.856,
+       "poss": 120
+      },
+      "Isolation": {
+       "ppp": 1.091,
+       "poss": 80
+      },
+      "Cut": {
+       "ppp": 1.413,
+       "poss": 70
+      },
+      "OffScreen": {
+       "ppp": 1.083,
+       "poss": 60
+      },
+      "Postup": {
+       "ppp": 1.018,
+       "poss": 40
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.331,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.345,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.366,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.423,
+       "att": 60
+      }
      }
     },
     {
@@ -478,6 +1068,44 @@
      "def": {
       "perimeter": 1.005,
       "interior": 0.988
+     },
+     "num": "21",
+     "height": 80,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 0.954,
+       "poss": 170
+      },
+      "PRRollman": {
+       "ppp": 1.197,
+       "poss": 110
+      },
+      "Postup": {
+       "ppp": 1.007,
+       "poss": 90
+      },
+      "Cut": {
+       "ppp": 1.332,
+       "poss": 100
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.321,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.354,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.378,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.37,
+       "att": 60
+      }
      }
     },
     {
@@ -509,9 +1137,63 @@
      "def": {
       "perimeter": 1.049,
       "interior": 0.909
+     },
+     "num": "34",
+     "height": 83,
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.031,
+       "poss": 240
+      },
+      "Cut": {
+       "ppp": 1.198,
+       "poss": 170
+      },
+      "Postup": {
+       "ppp": 1.111,
+       "poss": 110
+      },
+      "Spotup": {
+       "ppp": 0.908,
+       "poss": 20
+      }
      }
     }
-   ]
+   ],
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.983,
+     "poss": 500
+    },
+    "PRRollman": {
+     "ppp": 1.101,
+     "poss": 500
+    },
+    "Spotup": {
+     "ppp": 1.065,
+     "poss": 500
+    },
+    "OffScreen": {
+     "ppp": 1.019,
+     "poss": 500
+    },
+    "Handoff": {
+     "ppp": 0.903,
+     "poss": 500
+    },
+    "Isolation": {
+     "ppp": 1.013,
+     "poss": 500
+    },
+    "Postup": {
+     "ppp": 0.954,
+     "poss": 500
+    },
+    "Cut": {
+     "ppp": 1.294,
+     "poss": 500
+    }
+   }
   },
   "NYK": {
    "name": "New York",
@@ -553,6 +1235,48 @@
      "def": {
       "perimeter": 0.945,
       "interior": 1.09
+     },
+     "num": "3",
+     "height": 74,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.794,
+       "poss": 520
+      },
+      "Isolation": {
+       "ppp": 1.025,
+       "poss": 140
+      },
+      "Spotup": {
+       "ppp": 0.935,
+       "poss": 110
+      },
+      "Handoff": {
+       "ppp": 0.921,
+       "poss": 60
+      },
+      "OffScreen": {
+       "ppp": 1.124,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.319,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.336,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.357,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.412,
+       "att": 60
+      }
      }
     },
     {
@@ -584,6 +1308,48 @@
      "def": {
       "perimeter": 0.981,
       "interior": 1.052
+     },
+     "num": "11",
+     "height": 76,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 1.056,
+       "poss": 260
+      },
+      "Spotup": {
+       "ppp": 1.081,
+       "poss": 220
+      },
+      "OffScreen": {
+       "ppp": 0.909,
+       "poss": 120
+      },
+      "Handoff": {
+       "ppp": 0.98,
+       "poss": 90
+      },
+      "Isolation": {
+       "ppp": 0.877,
+       "poss": 70
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.326,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.375,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.363,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.386,
+       "att": 60
+      }
      }
     },
     {
@@ -615,6 +1381,52 @@
      "def": {
       "perimeter": 0.996,
       "interior": 0.992
+     },
+     "num": "7",
+     "height": 80,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.043,
+       "poss": 230
+      },
+      "PRBallHandler": {
+       "ppp": 0.801,
+       "poss": 120
+      },
+      "Isolation": {
+       "ppp": 1.021,
+       "poss": 80
+      },
+      "Cut": {
+       "ppp": 1.211,
+       "poss": 70
+      },
+      "OffScreen": {
+       "ppp": 1.0,
+       "poss": 60
+      },
+      "Postup": {
+       "ppp": 1.041,
+       "poss": 40
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.294,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.324,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.342,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.372,
+       "att": 60
+      }
      }
     },
     {
@@ -646,6 +1458,44 @@
      "def": {
       "perimeter": 1.034,
       "interior": 0.988
+     },
+     "num": "21",
+     "height": 81,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.011,
+       "poss": 170
+      },
+      "PRRollman": {
+       "ppp": 0.979,
+       "poss": 110
+      },
+      "Postup": {
+       "ppp": 1.056,
+       "poss": 90
+      },
+      "Cut": {
+       "ppp": 1.347,
+       "poss": 100
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.33,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.337,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.382,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.386,
+       "att": 60
+      }
      }
     },
     {
@@ -677,9 +1527,63 @@
      "def": {
       "perimeter": 1.044,
       "interior": 0.914
+     },
+     "num": "34",
+     "height": 83,
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.185,
+       "poss": 240
+      },
+      "Cut": {
+       "ppp": 1.214,
+       "poss": 170
+      },
+      "Postup": {
+       "ppp": 0.926,
+       "poss": 110
+      },
+      "Spotup": {
+       "ppp": 0.958,
+       "poss": 20
+      }
      }
     }
-   ]
+   ],
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.932,
+     "poss": 500
+    },
+    "PRRollman": {
+     "ppp": 1.117,
+     "poss": 500
+    },
+    "Spotup": {
+     "ppp": 1.104,
+     "poss": 500
+    },
+    "OffScreen": {
+     "ppp": 0.922,
+     "poss": 500
+    },
+    "Handoff": {
+     "ppp": 0.978,
+     "poss": 500
+    },
+    "Isolation": {
+     "ppp": 0.891,
+     "poss": 500
+    },
+    "Postup": {
+     "ppp": 0.964,
+     "poss": 500
+    },
+    "Cut": {
+     "ppp": 1.317,
+     "poss": 500
+    }
+   }
   },
   "CLE": {
    "name": "Cleveland",
@@ -721,6 +1625,48 @@
      "def": {
       "perimeter": 0.972,
       "interior": 1.097
+     },
+     "num": "3",
+     "height": 76,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.956,
+       "poss": 520
+      },
+      "Isolation": {
+       "ppp": 0.82,
+       "poss": 140
+      },
+      "Spotup": {
+       "ppp": 0.977,
+       "poss": 110
+      },
+      "Handoff": {
+       "ppp": 1.089,
+       "poss": 60
+      },
+      "OffScreen": {
+       "ppp": 1.103,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.317,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.341,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.357,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.381,
+       "att": 60
+      }
      }
     },
     {
@@ -752,6 +1698,48 @@
      "def": {
       "perimeter": 0.975,
       "interior": 1.045
+     },
+     "num": "11",
+     "height": 76,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.986,
+       "poss": 260
+      },
+      "Spotup": {
+       "ppp": 1.131,
+       "poss": 220
+      },
+      "OffScreen": {
+       "ppp": 0.993,
+       "poss": 120
+      },
+      "Handoff": {
+       "ppp": 0.942,
+       "poss": 90
+      },
+      "Isolation": {
+       "ppp": 1.075,
+       "poss": 70
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.334,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.373,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.376,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.414,
+       "att": 60
+      }
      }
     },
     {
@@ -783,6 +1771,52 @@
      "def": {
       "perimeter": 0.978,
       "interior": 1.01
+     },
+     "num": "7",
+     "height": 78,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.18,
+       "poss": 230
+      },
+      "PRBallHandler": {
+       "ppp": 0.872,
+       "poss": 120
+      },
+      "Isolation": {
+       "ppp": 0.885,
+       "poss": 80
+      },
+      "Cut": {
+       "ppp": 1.303,
+       "poss": 70
+      },
+      "OffScreen": {
+       "ppp": 0.963,
+       "poss": 60
+      },
+      "Postup": {
+       "ppp": 0.99,
+       "poss": 40
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.315,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.356,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.355,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.375,
+       "att": 60
+      }
      }
     },
     {
@@ -814,6 +1848,44 @@
      "def": {
       "perimeter": 1.014,
       "interior": 0.997
+     },
+     "num": "21",
+     "height": 80,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 0.995,
+       "poss": 170
+      },
+      "PRRollman": {
+       "ppp": 0.994,
+       "poss": 110
+      },
+      "Postup": {
+       "ppp": 0.954,
+       "poss": 90
+      },
+      "Cut": {
+       "ppp": 1.422,
+       "poss": 100
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.295,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.307,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.329,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.344,
+       "att": 60
+      }
      }
     },
     {
@@ -845,9 +1917,63 @@
      "def": {
       "perimeter": 1.098,
       "interior": 0.911
+     },
+     "num": "34",
+     "height": 83,
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.182,
+       "poss": 240
+      },
+      "Cut": {
+       "ppp": 1.191,
+       "poss": 170
+      },
+      "Postup": {
+       "ppp": 0.919,
+       "poss": 110
+      },
+      "Spotup": {
+       "ppp": 1.099,
+       "poss": 20
+      }
      }
     }
-   ]
+   ],
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.882,
+     "poss": 500
+    },
+    "PRRollman": {
+     "ppp": 1.124,
+     "poss": 500
+    },
+    "Spotup": {
+     "ppp": 1.086,
+     "poss": 500
+    },
+    "OffScreen": {
+     "ppp": 0.984,
+     "poss": 500
+    },
+    "Handoff": {
+     "ppp": 0.943,
+     "poss": 500
+    },
+    "Isolation": {
+     "ppp": 0.922,
+     "poss": 500
+    },
+    "Postup": {
+     "ppp": 0.934,
+     "poss": 500
+    },
+    "Cut": {
+     "ppp": 1.362,
+     "poss": 500
+    }
+   }
   },
   "MIL": {
    "name": "Milwaukee",
@@ -889,6 +2015,48 @@
      "def": {
       "perimeter": 0.973,
       "interior": 1.056
+     },
+     "num": "3",
+     "height": 74,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.963,
+       "poss": 520
+      },
+      "Isolation": {
+       "ppp": 0.927,
+       "poss": 140
+      },
+      "Spotup": {
+       "ppp": 0.897,
+       "poss": 110
+      },
+      "Handoff": {
+       "ppp": 0.809,
+       "poss": 60
+      },
+      "OffScreen": {
+       "ppp": 1.048,
+       "poss": 20
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.305,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.336,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.369,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.38,
+       "att": 60
+      }
      }
     },
     {
@@ -920,6 +2088,48 @@
      "def": {
       "perimeter": 0.961,
       "interior": 1.078
+     },
+     "num": "11",
+     "height": 77,
+     "playtypes": {
+      "PRBallHandler": {
+       "ppp": 0.955,
+       "poss": 260
+      },
+      "Spotup": {
+       "ppp": 1.152,
+       "poss": 220
+      },
+      "OffScreen": {
+       "ppp": 0.839,
+       "poss": 120
+      },
+      "Handoff": {
+       "ppp": 0.999,
+       "poss": 90
+      },
+      "Isolation": {
+       "ppp": 0.973,
+       "poss": 70
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.315,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.361,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.38,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.384,
+       "att": 60
+      }
      }
     },
     {
@@ -951,6 +2161,52 @@
      "def": {
       "perimeter": 0.954,
       "interior": 1.015
+     },
+     "num": "7",
+     "height": 79,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 0.906,
+       "poss": 230
+      },
+      "PRBallHandler": {
+       "ppp": 0.944,
+       "poss": 120
+      },
+      "Isolation": {
+       "ppp": 0.826,
+       "poss": 80
+      },
+      "Cut": {
+       "ppp": 1.207,
+       "poss": 70
+      },
+      "OffScreen": {
+       "ppp": 1.022,
+       "poss": 60
+      },
+      "Postup": {
+       "ppp": 1.032,
+       "poss": 40
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.304,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.336,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.352,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.374,
+       "att": 60
+      }
      }
     },
     {
@@ -982,6 +2238,44 @@
      "def": {
       "perimeter": 1.007,
       "interior": 0.981
+     },
+     "num": "21",
+     "height": 82,
+     "playtypes": {
+      "Spotup": {
+       "ppp": 1.067,
+       "poss": 170
+      },
+      "PRRollman": {
+       "ppp": 0.979,
+       "poss": 110
+      },
+      "Postup": {
+       "ppp": 0.87,
+       "poss": 90
+      },
+      "Cut": {
+       "ppp": 1.342,
+       "poss": 100
+      }
+     },
+     "contest3": {
+      "tight": {
+       "fg": 0.311,
+       "att": 60
+      },
+      "close": {
+       "fg": 0.319,
+       "att": 60
+      },
+      "open": {
+       "fg": 0.332,
+       "att": 60
+      },
+      "wide": {
+       "fg": 0.355,
+       "att": 60
+      }
      }
     },
     {
@@ -1013,9 +2307,63 @@
      "def": {
       "perimeter": 1.077,
       "interior": 0.945
+     },
+     "num": "34",
+     "height": 84,
+     "playtypes": {
+      "PRRollman": {
+       "ppp": 1.06,
+       "poss": 240
+      },
+      "Cut": {
+       "ppp": 1.244,
+       "poss": 170
+      },
+      "Postup": {
+       "ppp": 1.091,
+       "poss": 110
+      },
+      "Spotup": {
+       "ppp": 0.899,
+       "poss": 20
+      }
      }
     }
-   ]
+   ],
+   "playtypesAllowed": {
+    "PRBallHandler": {
+     "ppp": 0.926,
+     "poss": 500
+    },
+    "PRRollman": {
+     "ppp": 1.044,
+     "poss": 500
+    },
+    "Spotup": {
+     "ppp": 1.059,
+     "poss": 500
+    },
+    "OffScreen": {
+     "ppp": 0.942,
+     "poss": 500
+    },
+    "Handoff": {
+     "ppp": 0.981,
+     "poss": 500
+    },
+    "Isolation": {
+     "ppp": 0.962,
+     "poss": 500
+    },
+    "Postup": {
+     "ppp": 1.031,
+     "poss": 500
+    },
+    "Cut": {
+     "ppp": 1.36,
+     "poss": 500
+    }
+   }
   }
  }
 }

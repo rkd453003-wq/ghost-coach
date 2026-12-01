@@ -132,6 +132,16 @@ legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; padding: 0; }
 .call mark { background: linear-gradient(transparent 50%, var(--hi) 50%); color: inherit; padding: 0 2px; }
 .call span { font-size: 13px; color: var(--ink-soft); line-height: 1.35; }
 
+.why { margin-top: 14px; border: 2px solid var(--ghost); border-radius: 10px; background: #fff; padding: 2px 12px 10px; }
+.why summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 17px; padding: 8px 0 4px; list-style-position: inside; }
+.why-base { margin: 2px 0 6px; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+.why-base b { color: var(--ink); }
+.why ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.why li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 5px 0; border-top: 1px dashed #dde1e6; font-size: 13px; line-height: 1.35; }
+.why li b { font-variant-numeric: tabular-nums; font-size: 14px; }
+.why .up { color: #17804a; }
+.why .down { color: #b5541b; }
+
 .bars { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
 .bars li, .bars li > button { display: grid; grid-template-columns: 150px minmax(0, 1fr) 40px; align-items: center; gap: 10px; font-size: 14px; }
 .bars li { padding: 5px 8px; border-radius: 8px; }

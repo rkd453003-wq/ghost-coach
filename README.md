@@ -18,7 +18,13 @@ Pick an offence and a defence, choose a play, and watch ten jointed 3D athletes 
                         defence by zone             expected points
 ```
 
-**1. Data.** For each team, the five players with the most minutes. For each player: makes and attempts in five shot zones (restricted area, paint, mid-range, corner 3, above-the-break 3) and how much they lower opponents' FG% on the perimeter and at the rim. For each team: opponent FG% by zone. Screen coverage isn't in public data, so it lives in `data/coverages.json` for you to set.
+**1. Data.** For each team, the five players with the most minutes. For each player:
+- makes and attempts in five shot zones (restricted area, paint, mid-range, corner 3, above-the-break 3),
+- points per possession by **play type** (pick-and-roll ball handler, roll man, spot-up, off screens, post-ups, isolation...),
+- three-point % by **how close the nearest defender was** (0–2, 2–4, 4–6, 6+ ft),
+- how much they lower opponents' FG% on the perimeter and at the rim.
+
+For each team: opponent FG% by zone and points allowed per possession by play type. Screen coverage isn't in public data, so it lives in `data/coverages.json` for you to set.
 
 **2. Plays.** Each play in `web/src/sim/plays.js` is a set of start spots and timed phases: who moves where, who has the ball, and where the screen happens. Current plays: high pick-and-roll, horns pick-and-pop, and a floppy pin-down.
 
@@ -36,10 +42,20 @@ Pick an offence and a defence, choose a play, and watch ten jointed 3D athletes 
 shooter's FG% in that zone (small samples pulled toward league average)
   × how that defence allows the zone vs league average
   × contest factor from the nearest defender's distance (with a closeout on any pass)
-  × that defender's rating × 2 or 3 points − a small turnover risk on passes
+  × how this shooter's threes hold up at that distance vs the league (threes only)
+  × that defender's rating
+  × shooter's points per possession in this play type vs league (half weight)
+  × how this defence handles this play type vs league (half weight)
+  × 2 or 3 points − a small turnover risk on passes
 ```
 
-The highest is the best read. All of this is in `web/src/sim/engine.js` and covered by tests.
+The highest is the best read, and the app shows a **"Why this read"** breakdown of each factor.
+
+Modelling choices worth knowing:
+- **Missing data has no effect.** Any factor without data is 1.
+- **Small samples are shrunk** toward league average (zones, play types and contest splits each have their own prior).
+- **Play types count half**, because zone shooting and zone defence already capture part of the same skill.
+- **Defender-distance splits are used on threes only.** On twos, defender distance is tangled up with shot distance (the tightest contests are layups, which go in most), so raw splits would wrongly say tight contests help. All of this is in `web/src/sim/engine.js` and covered by tests.
 
 ## Honest limits
 

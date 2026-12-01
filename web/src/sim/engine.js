@@ -153,12 +153,67 @@ function shrunkFg(player, zone, league) {
 
 const playerIn = (team, slot) => team.players.find((p) => p.slot === slot);
 
+export const PLAY_TYPE_LABELS = {
+  PRBallHandler: "Pick-and-roll ball handler",
+  PRRollman: "Pick-and-roll roll or pop",
+  Spotup: "Spot-up",
+  OffScreen: "Coming off screens",
+  Handoff: "Handoffs",
+  Isolation: "Isolation",
+  Postup: "Post-ups",
+  Cut: "Cuts",
+};
+
+// How strongly play-type numbers move the estimate. Half weight, because the
+// zone shooting and zone defence already capture part of the same skill.
+const PLAY_TYPE_WEIGHT = 0.5;
+
+/** Points per possession shrunk toward league average by sample size. */
+function shrunkPpp(entry, leaguePpp, priorPoss) {
+  if (!entry || !leaguePpp) return null;
+  return (entry.ppp * entry.poss + leaguePpp * priorPoss) / (entry.poss + priorPoss);
+}
+
+/**
+ * Multipliers from play-type data: the shooter's skill in this action and how
+ * this defence handles it. Missing data -> 1 (no effect).
+ */
+export function playTypeAdjust(playType, shooter, defense, leaguePlaytypes = {}) {
+  const lg = leaguePlaytypes[playType];
+  const mine = shrunkPpp(shooter?.playtypes?.[playType], lg, 60);
+  const theirs = shrunkPpp(defense?.playtypesAllowed?.[playType], lg, 150);
+  const adj = (v) => (v == null ? 1 : clamp(1 + PLAY_TYPE_WEIGHT * (v / lg - 1), 0.85, 1.15));
+  return { league: lg ?? null, player: mine, defense: theirs, playerAdj: adj(mine), defenseAdj: adj(theirs) };
+}
+
+const CONTEST_BUCKETS = ["tight", "close", "open", "wide"];
+export const bucketFor = (d) => (d < 2 ? "tight" : d < 4 ? "close" : d < 6 ? "open" : "wide");
+
+/**
+ * How this shooter's threes hold up under a contest compared with the league:
+ * > 1 means they lose less than most shooters at this distance. Threes only,
+ * because on twos defender distance is tangled up with shot distance.
+ */
+export function personalContest(shooter, d, leagueContest3) {
+  const mine = shooter?.contest3;
+  if (!mine || !leagueContest3) return 1;
+  const lgMean = CONTEST_BUCKETS.reduce((a, b) => a + (leagueContest3[b] ?? 0), 0) / CONTEST_BUCKETS.length;
+  let made = 0;
+  let att = 0;
+  for (const b of CONTEST_BUCKETS) if (mine[b]) { made += mine[b].fg * mine[b].att; att += mine[b].att; }
+  if (!att || !lgMean) return 1;
+  const b = bucketFor(d);
+  const expected = (made / att) * ((leagueContest3[b] ?? lgMean) / lgMean);
+  const own = mine[b] ? (mine[b].fg * mine[b].att + expected * 50) / (mine[b].att + 50) : expected;
+  return clamp(own / expected, 0.85, 1.15);
+}
+
 /**
  * Score each designed option against a defence and pick the best read.
  * Expected points = player FG% in the zone × how that team defends the zone
  * × contest from the nearest defender × points, minus a small pass risk.
  */
-export function evaluatePlay(play, offense, defense, coverage, league) {
+export function evaluatePlay(play, offense, defense, coverage, league, extra = {}) {
   const end = playDuration(play);
   const off = offensePositions(play, end);
   const def = defensePositions(play, end, coverage);
@@ -185,7 +240,12 @@ export function evaluatePlay(play, offense, defense, coverage, league) {
 
     const base = shrunkFg(shooter, zone, league);
     const teamAdj = (defense.allowed?.[zone] ?? league[zone]) / league[zone];
-    const fg = clamp(base * teamAdj * contestFactor(nearest.eff) * (1 + (defRating - 1) * reach), 0.05, 0.95);
+    const contest = contestFactor(nearest.eff);
+    const isThree = pointsFor(zone) === 3;
+    const contestOwn = isThree ? personalContest(shooter, nearest.eff, extra.leagueContest3) : 1;
+    const defenderAdj = 1 + (defRating - 1) * reach;
+    const pt = playTypeAdjust(opt.playType, shooter, defense, extra.leaguePlaytypes);
+    const fg = clamp(base * teamAdj * contest * contestOwn * defenderAdj * pt.playerAdj * pt.defenseAdj, 0.05, 0.95);
     const passRisk = needsPass ? 0.04 : 0;
     const epp = fg * pointsFor(zone) * (1 - passRisk);
 
@@ -197,6 +257,16 @@ export function evaluatePlay(play, offense, defense, coverage, league) {
       openFeet: nearest.raw,
       defender: defender?.name ?? `Defender ${nearest.slot}`,
       epp,
+      why: {
+        base,
+        zoneDefence: teamAdj,
+        contest,
+        contestOwn,
+        contestBucket: bucketFor(nearest.eff),
+        defenderAdj,
+        playType: pt,
+        passRisk,
+      },
     };
   });
 
@@ -211,7 +281,7 @@ export function compareOpponents(play, offenseId, data, coverageOverride) {
     .filter(([id]) => id !== offenseId)
     .map(([id, team]) => {
       const coverage = coverageOverride ?? team.coverage;
-      const { best } = evaluatePlay(play, offense, team, coverage, data.league);
+      const { best } = evaluatePlay(play, offense, team, coverage, data.league, data);
       return { id, name: team.name, coverage, best };
     })
     .sort((a, b) => b.best.epp - a.best.epp);

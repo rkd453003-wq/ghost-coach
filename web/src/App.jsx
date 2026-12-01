@@ -4,7 +4,7 @@ import Simulation, { CAMERAS } from "./components/Simulation.jsx";
 import PlayDiagram from "./components/PlayDiagram.jsx";
 import Timeline, { stagesFor } from "./components/Timeline.jsx";
 import { PLAYS } from "./sim/plays.js";
-import { COVERAGES, compareOpponents, evaluatePlay, finalHolder } from "./sim/engine.js";
+import { COVERAGES, PLAY_TYPE_LABELS, compareOpponents, evaluatePlay, finalHolder } from "./sim/engine.js";
 import { ZONE_LABELS } from "./sim/court.js";
 import { totalDuration } from "./sim/timeline.js";
 import data from "./data/teams.json";
@@ -34,6 +34,56 @@ function useCountUp(value, ms = 550) {
     return () => cancelAnimationFrame(raf);
   }, [value, ms]);
   return shown;
+}
+
+const CONTEST_WORDS = { tight: "very tight", close: "tight", open: "open", wide: "wide open" };
+
+/** The factors behind one option's estimate, biggest effects first. */
+function whyRows(o, defense) {
+  const w = o.why;
+  const pt = w.playType;
+  const name = o.shooter;
+  const rows = [
+    { key: "zd", text: `${defense.name}'s defence in this area`, adj: w.zoneDefence },
+    { key: "c", text: `Defender ${o.openFeet.toFixed(0)} ft away at the shot (${CONTEST_WORDS[w.contestBucket]})`, adj: w.contest },
+    { key: "co", text: `How ${name}'s threes hold up at that distance`, adj: w.contestOwn },
+    { key: "d", text: `${o.defender} as the closest defender`, adj: w.defenderAdj },
+    pt.player != null && {
+      key: "pp",
+      text: `${name} in ${PLAY_TYPE_LABELS[o.playType].toLowerCase()}: ${pt.player.toFixed(2)} pts per play (league ${pt.league.toFixed(2)})`,
+      adj: pt.playerAdj,
+    },
+    pt.defense != null && {
+      key: "pd",
+      text: `${defense.name} allow ${pt.defense.toFixed(2)} on ${PLAY_TYPE_LABELS[o.playType].toLowerCase()}`,
+      adj: pt.defenseAdj,
+    },
+    w.passRisk > 0 && { key: "pr", text: "Risk of a turnover on the extra pass", adj: 1 - w.passRisk },
+  ];
+  return rows.filter((r) => r && Math.abs(r.adj - 1) >= 0.005).sort((a, b) => Math.abs(b.adj - 1) - Math.abs(a.adj - 1));
+}
+
+function WhyList({ option, defense }) {
+  const rows = whyRows(option, defense);
+  return (
+    <details className="why" open>
+      <summary>Why this read</summary>
+      <p className="why-base">
+        Starts from {option.shooter} making <b>{Math.round(option.why.base * 100)}%</b> of shots from this spot, then:
+      </p>
+      <ul>
+        {rows.map((r) => {
+          const pctChange = Math.round((r.adj - 1) * 100);
+          return (
+            <li key={r.key}>
+              <span>{r.text}</span>
+              <b className={pctChange >= 0 ? "up" : "down"}>{pctChange >= 0 ? "+" : "−"}{Math.abs(pctChange)}%</b>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
 }
 
 function TeamChips({ label, value, onChange, exclude }) {
@@ -78,7 +128,7 @@ export default function App() {
   const coverage = coverageChoice === "team" ? defense.coverage : coverageChoice;
   const override = coverageChoice === "team" ? undefined : coverageChoice;
 
-  const result = useMemo(() => evaluatePlay(play, offense, defense, coverage, data.league), [play, offense, defense, coverage]);
+  const result = useMemo(() => evaluatePlay(play, offense, defense, coverage, data.league, data), [play, offense, defense, coverage]);
   const ranking = useMemo(() => compareOpponents(play, offenseId, data, override), [play, offenseId, override]);
   const duration = totalDuration(play, result.best);
   const readTime = result.best.slot !== finalHolder(play) ? 0.7 : 0;
@@ -232,6 +282,8 @@ export default function App() {
             <span>{result.best.openFeet.toFixed(1)} ft from {result.best.defender} at the shot</span>
           </div>
         </div>
+
+        <WhyList option={result.best} defense={defense} />
 
         <ul className="bars options">
           {result.options.map((o) => (

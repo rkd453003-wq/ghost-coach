@@ -7,6 +7,9 @@ For each team it takes the five players with the most minutes, then pulls:
   - each player's makes and attempts by shot zone (shot chart),
   - each player's defensive impact (opponent FG% vs normal, perimeter and at the rim),
   - the team's opponent FG% by zone (how it defends each area).
+  - each player's points per possession by play type (pick-and-roll, spot-up, off screens...),
+  - each team's points allowed per possession by play type,
+  - each player's FG% by how close the nearest defender was (and the league's).
 Screen coverage isn't in public data, so it comes from coverages.json, which you edit.
 """
 from __future__ import annotations
@@ -30,6 +33,13 @@ ZONE_MAP = {
     "Above the Break 3": "ATB3",
 }
 ZONES = ["RA", "PAINT", "MID", "CORNER3", "ATB3"]
+PLAY_TYPES = ["PRBallHandler", "PRRollman", "Spotup", "OffScreen", "Handoff", "Isolation", "Postup", "Cut"]
+CONTEST_RANGES = {  # NBA.com closest-defender buckets -> our keys
+    "0-2 Feet - Very Tight": "tight",
+    "2-4 Feet - Tight": "close",
+    "4-6 Feet - Open": "open",
+    "6+ Feet - Wide Open": "wide",
+}
 POSITION_ORDER = {"G": 0, "G-F": 1, "F-G": 2, "F": 3, "F-C": 4, "C-F": 5, "C": 6}
 SLOT_POS = {1: "PG", 2: "SG", 3: "SF", 4: "PF", 5: "C"}
 PAUSE = 0.8  # be polite to stats.nba.com
@@ -112,6 +122,53 @@ def order_lineup(players: list[dict]) -> list[dict]:
     return sorted(players, key=lambda p: POSITION_ORDER.get(p["position"], 3))
 
 
+def result_rows(raw: dict, name: str | None = None) -> list[dict]:
+    """Raw stats.nba.com payload -> list of dicts for one result set (by name, or the first)."""
+    sets = raw.get("resultSets") or raw.get("resultSet")
+    sets = sets if isinstance(sets, list) else [sets]
+    chosen = next((r for r in sets if name is None or r.get("name") == name), None)
+    if not chosen:
+        return []
+    return [dict(zip(chosen["headers"], row)) for row in chosen["rowSet"]]
+
+
+def playtype_table(rows_: list[dict], key: str) -> dict:
+    """Play-type rows -> {player or team id: {play_type: {ppp, poss}}}."""
+    out: dict = {}
+    for r in rows_:
+        if not r.get("POSS"):
+            continue
+        out.setdefault(r[key], {})[r["PLAY_TYPE"]] = {"ppp": round(float(r["PPP"]), 3), "poss": int(r["POSS"])}
+    return out
+
+
+def league_playtypes(rows_: list[dict]) -> dict:
+    """All teams' play-type rows -> {play_type: league points per possession}."""
+    pts: dict = {}
+    poss: dict = {}
+    for r in rows_:
+        pt = r["PLAY_TYPE"]
+        pts[pt] = pts.get(pt, 0) + float(r.get("PTS") or 0)
+        poss[pt] = poss.get(pt, 0) + float(r.get("POSS") or 0)
+    return {pt: round(pts[pt] / poss[pt], 3) for pt in pts if poss[pt]}
+
+
+def contest_buckets(rows_: list[dict]) -> dict:
+    """Closest-defender rows -> three-point {tight|close|open|wide: {fg, att}}.
+
+    Threes only: on twos, defender distance is confounded with shot distance
+    (the tightest contests are layups, which go in most often).
+    """
+    out = {}
+    for r in rows_:
+        key = CONTEST_RANGES.get(r.get("CLOSE_DEF_DIST_RANGE"))
+        if key and r.get("FG3A"):
+            fgm, fga = float(r["FG3M"]), float(r["FG3A"])
+            prev = out.get(key, {"m": 0.0, "a": 0.0})
+            out[key] = {"m": prev["m"] + fgm, "a": prev["a"] + fga}
+    return {k: {"fg": round(v["m"] / v["a"], 3), "att": int(v["a"])} for k, v in out.items() if v["a"]}
+
+
 # ---- network --------------------------------------------------------------------
 
 def rows(endpoint, index: int = 0) -> list[dict]:
@@ -123,8 +180,11 @@ def fetch(season: str, abbrs: list[str]) -> dict:
         commonteamroster,
         leaguedashplayerstats,
         leaguedashptdefend,
+        leaguedashteamptshot,
         leaguedashteamshotlocations,
+        playerdashptshots,
         shotchartdetail,
+        synergyplaytypes,
     )
     from nba_api.stats.static import teams as static_teams
 
@@ -145,6 +205,42 @@ def fetch(season: str, abbrs: list[str]) -> dict:
     except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:  # fall back to league averages
         print(f"  Couldn't read team defence by zone ({exc}); using league averages.")
     time.sleep(PAUSE)
+
+    print("Play types...")
+    player_pt: dict = {}
+    team_def_pt: dict = {}
+    league_pt_rows: list = []
+    for pt in PLAY_TYPES:
+        for grouping, who in (("offensive", "P"), ("defensive", "T")):
+            try:
+                ep = synergyplaytypes.SynergyPlayTypes(
+                    season=season, per_mode_simple="Totals", play_type_nullable=pt,
+                    type_grouping_nullable=grouping, player_or_team_abbreviation=who, timeout=30)
+                got = result_rows(ep.get_dict())
+            except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
+                print(f"  Skipped {pt} ({grouping}): {exc}")
+                got = []
+            if who == "P":
+                for pid, v in playtype_table(got, "PLAYER_ID").items():
+                    player_pt.setdefault(pid, {}).update(v)
+            else:
+                league_pt_rows += got
+                for tid_, v in playtype_table(got, "TEAM_ID").items():
+                    team_def_pt.setdefault(tid_, {}).update(v)
+            time.sleep(PAUSE)
+    league_pt = league_playtypes(league_pt_rows)
+
+    print("League shooting by defender distance...")
+    league_contest_rows = []
+    for nba_range in CONTEST_RANGES:
+        try:
+            ep = leaguedashteamptshot.LeagueDashTeamPtShot(season=season, close_def_dist_range_nullable=nba_range, timeout=30)
+            for r in result_rows(ep.get_dict()):
+                league_contest_rows.append({**r, "CLOSE_DEF_DIST_RANGE": nba_range})
+        except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
+            print(f"  Skipped {nba_range}: {exc}")
+        time.sleep(PAUSE)
+    league_contest = contest_buckets(league_contest_rows)
 
     league = {}
     teams = {}
@@ -174,6 +270,14 @@ def fetch(season: str, abbrs: list[str]) -> dict:
             if not league and len(frames) > 1:
                 league = league_from_averages(frames[1].to_dict("records"))
             d = defend.get(p["id"], {})
+            try:
+                dash = playerdashptshots.PlayerDashPtShots(team_id=0, player_id=p["id"], season=season,
+                                                           per_mode_simple="Totals", timeout=30)
+                contest = contest_buckets(result_rows(dash.get_dict(), "ClosestDefenderShooting"))
+            except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
+                print(f"    no defender-distance splits ({exc})")
+                contest = {}
+            time.sleep(PAUSE)
             players.append({
                 "slot": slot,
                 "name": p["name"],
@@ -182,6 +286,8 @@ def fetch(season: str, abbrs: list[str]) -> dict:
                 "height": p.get("height"),
                 "zones": zone_stats(frames[0].to_dict("records")),
                 "def": {"perimeter": d.get("perimeter", 1.0), "interior": d.get("interior", 1.0)},
+                "playtypes": player_pt.get(p["id"], {}),
+                "contest3": contest,
             })
             print(f"  {slot}. {p['name']}")
             time.sleep(PAUSE)
@@ -190,12 +296,14 @@ def fetch(season: str, abbrs: list[str]) -> dict:
             "name": team["nickname"],
             "coverage": coverages.get(abbr, "drop"),
             "allowed": team_def.get(tid, {}),
+            "playtypesAllowed": team_def_pt.get(tid, {}),
             "players": players,
         }
 
     for t in teams.values():  # fill any zone a team table missed
         t["allowed"] = {z: t["allowed"].get(z, league.get(z)) for z in ZONES}
-    return {"source": "nba_api", "season": season, "league": league, "teams": teams}
+    return {"source": "nba_api", "season": season, "league": league, "leaguePlaytypes": league_pt,
+            "leagueContest3": league_contest, "teams": teams}
 
 
 def main() -> None:

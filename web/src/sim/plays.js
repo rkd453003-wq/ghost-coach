@@ -4,7 +4,8 @@
 // phase (a change of holder is animated as a pass). `screen` marks a ball
 // screen, which is where each defence's coverage kicks in.
 // `options` are the shots the play is designed to create; the engine reads
-// the defence at the end and takes the best one.
+// the defence at the end and takes the best one. Each option is tagged with
+// the NBA.com play type it would be logged as (used for skill adjustments).
 
 export const PLAYS = {
   highPnr: {
@@ -18,10 +19,10 @@ export const PLAYS = {
       { dur: 0.9, moves: { 1: [9.5, 17.5], 5: [0.5, 7], 4: [-20, 18] } },
     ],
     options: [
-      { slot: 1, label: "Guard pull-up" },
-      { slot: 5, label: "Roll to the rim" },
-      { slot: 3, label: "Kick to strong-side corner" },
-      { slot: 2, label: "Skip to weak-side corner" },
+      { slot: 1, label: "Guard pull-up", playType: "PRBallHandler" },
+      { slot: 5, label: "Roll to the rim", playType: "PRRollman" },
+      { slot: 3, label: "Kick to strong-side corner", playType: "Spotup" },
+      { slot: 2, label: "Skip to weak-side corner", playType: "Spotup" },
     ],
   },
   horns: {
@@ -35,10 +36,10 @@ export const PLAYS = {
       { dur: 0.9, ball: 4, moves: { 1: [14, 15], 5: [1, 7] } },
     ],
     options: [
-      { slot: 4, label: "Pop three" },
-      { slot: 5, label: "Roll to the rim" },
-      { slot: 1, label: "Guard drive" },
-      { slot: 2, label: "Weak-side corner" },
+      { slot: 4, label: "Pop three", playType: "PRRollman" },
+      { slot: 5, label: "Roll to the rim", playType: "PRRollman" },
+      { slot: 1, label: "Guard drive", playType: "PRBallHandler" },
+      { slot: 2, label: "Weak-side corner", playType: "Spotup" },
     ],
   },
   pinDown: {
@@ -52,10 +53,10 @@ export const PLAYS = {
       { dur: 0.9, ball: 2, moves: { 2: [20, 22], 5: [2.5, 6.5] } },
     ],
     options: [
-      { slot: 2, label: "Catch-and-shoot three" },
-      { slot: 5, label: "Post seal" },
-      { slot: 3, label: "Weak-side corner" },
-      { slot: 1, label: "Guard pull-up" },
+      { slot: 2, label: "Catch-and-shoot three", playType: "OffScreen" },
+      { slot: 5, label: "Post seal", playType: "Postup" },
+      { slot: 3, label: "Weak-side corner", playType: "Spotup" },
+      { slot: 1, label: "Guard pull-up", playType: "Isolation" },
     ],
   },
 };

@@ -1,10 +1,14 @@
 """Offline tests for the parsing in fetch_nba.py (no network needed)."""
 from fetch_nba import (
+    contest_buckets,
     defender_rating,
     height_inches,
     league_from_averages,
+    league_playtypes,
     order_lineup,
     parse_team_shot_locations,
+    playtype_table,
+    result_rows,
     zone_stats,
 )
 
@@ -64,3 +68,33 @@ def test_height_inches():
     assert height_inches("7-0") == 84
     assert height_inches(None) is None
     assert height_inches("") is None
+
+
+def test_result_rows_by_name():
+    raw = {"resultSets": [
+        {"name": "Other", "headers": ["A"], "rowSet": [[1]]},
+        {"name": "ClosestDefenderShooting", "headers": ["X", "Y"], "rowSet": [[1, 2], [3, 4]]},
+    ]}
+    assert result_rows(raw, "ClosestDefenderShooting") == [{"X": 1, "Y": 2}, {"X": 3, "Y": 4}]
+    assert result_rows(raw) == [{"A": 1}]
+    assert result_rows(raw, "Missing") == []
+
+
+def test_playtype_table_and_league():
+    rows = [
+        {"TEAM_ID": 1, "PLAY_TYPE": "Spotup", "PPP": 1.1, "POSS": 100, "PTS": 110},
+        {"TEAM_ID": 2, "PLAY_TYPE": "Spotup", "PPP": 0.9, "POSS": 300, "PTS": 270},
+        {"TEAM_ID": 2, "PLAY_TYPE": "Cut", "PPP": 1.3, "POSS": 0, "PTS": 0},
+    ]
+    assert playtype_table(rows, "TEAM_ID") == {1: {"Spotup": {"ppp": 1.1, "poss": 100}}, 2: {"Spotup": {"ppp": 0.9, "poss": 300}}}
+    assert league_playtypes(rows) == {"Spotup": 0.95}
+
+
+def test_contest_buckets():
+    rows = [
+        {"CLOSE_DEF_DIST_RANGE": "0-2 Feet - Very Tight", "FG3M": 30, "FG3A": 100, "FGM": 90, "FGA": 150},
+        {"CLOSE_DEF_DIST_RANGE": "0-2 Feet - Very Tight", "FG3M": 10, "FG3A": 0},
+        {"CLOSE_DEF_DIST_RANGE": "6+ Feet - Wide Open", "FG3M": 45, "FG3A": 100},
+        {"CLOSE_DEF_DIST_RANGE": "Unknown", "FG3M": 1, "FG3A": 1},
+    ]
+    assert contest_buckets(rows) == {"tight": {"fg": 0.3, "att": 100}, "wide": {"fg": 0.45, "att": 100}}
